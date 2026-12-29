@@ -69,7 +69,7 @@ export default function AcousticLabClient() {
       <p className="mt-2 text-sm text-muted">Создайте комнату, расставьте изделия, сравните расчётный эффект и отправьте проект специалисту.</p>
     </div>
     <div className="mx-auto max-w-[1900px] px-2 sm:px-4">
-      <iframe ref={iframe} src="/3d/index.html" title="Интерактивная акустическая лаборатория" className="block w-full rounded-xl border-0 bg-[#141c20]" style={{height:'max(720px, 85dvh)'}} />
+      <iframe ref={iframe} src="/3d/index.html" title="Интерактивная акустическая лаборатория" className="block w-full rounded-xl border-0 bg-[#F7F2EA]" style={{height:'max(720px, 85dvh)'}} />
       <p className="mt-2 px-2 text-xs text-muted">Расчёты предварительные. Для точного проекта необходимы измерения и консультация специалиста.</p>
     </div>
     <section ref={formSection} className="wrap py-12 scroll-mt-24">
