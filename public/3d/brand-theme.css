@@ -102,3 +102,14 @@ body>header .brand strong{color:#2c241d}
 #stage .direct-editor header strong{color:#39291e!important}
 #stage .direct-editor .direct-swatches button{background:var(--swatch)!important;color:transparent;border:1px solid #927759!important}
 #stage .direct-editor .direct-swatches button:focus-visible{outline:2px solid #43301f;outline-offset:2px}
+/* The planning shortcut opens this screen; keep it in the same readable brand theme. */
+.fp-root .fp-head{position:static;inset:auto;z-index:auto;background:transparent;box-shadow:none;padding:0;border:0;backdrop-filter:none}
+.fp-root .fp-sidebar,.fp-root details,.fp-root .fp-editor{background:#f0e2d0;border-color:#c8b296;color:#3b2b1f;box-shadow:none}
+.fp-root .fp-editor,.fp-root .fp-sidebar details{background:#fffaf2}
+.fp-root .fp-sidebar h3,.fp-root .fp-editor h4,.fp-root summary,.fp-root .fp-field>span,.fp-root .fp-table th,.fp-root .fp-status{color:#493728}
+.fp-root .fp-head p,.fp-root .fp-hint,.fp-root .fp-toolhelp,.fp-root .fp-itemlist small{color:#605045}
+.fp-root .fp-notice,.fp-root .fp-toolhelp{background:#f5eadd;color:#5a402a;border-color:#cdb59a}
+.fp-root .fp-table th,.fp-root .fp-table td{border-bottom-color:#cfbea6}
+.fp-root .fp-itemlist button{background:#fffaf3;border-color:#c8b296;color:#493728}
+.fp-root button[data-fp-action=svg],.fp-root button[data-fp-action=csv]{background:#e8d5ba;color:#52351e;border-color:#c1a17f}
+.fp-root .fp-error{background:#f5dfd9;color:#7b211d;border-color:#d2998d}
