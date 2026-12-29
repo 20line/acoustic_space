@@ -1,0 +1,12 @@
+/* A compact set of actions within the scene, separate from the camera toolbar. */
+#stage .stage-add{position:absolute;right:13px;bottom:40px;z-index:10;max-width:calc(100% - 24px);color:#32251c}
+#stage .stage-add-trigger{background:#f9f2e6;border:1px solid #c8ae8d;border-radius:11px;color:#422c1e;font-size:13px;font-weight:750;padding:9px 13px;box-shadow:0 4px 15px #1c130e40;min-height:42px}
+#stage .stage-add-trigger span{font-size:17px;margin-right:2px}
+#stage .stage-add-trigger[aria-expanded=true]{background:#7a4e2e;color:#fff9f0}
+#stage .stage-add-menu{position:absolute;right:0;bottom:calc(100% + 7px);width:min(252px,calc(100vw - 42px));max-height:min(350px,calc(100dvh - 100px));overflow:auto;background:#fbf5eb;border:1px solid #c7ab88;border-radius:13px;padding:5px;box-shadow:0 7px 28px #1b120c66;touch-action:pan-y}
+#stage .stage-add-menu[hidden]{display:none}
+#stage .stage-add-menu button{display:grid;grid-template-columns:30px 1fr;gap:6px;align-items:center;width:100%;text-align:left;background:#fffaf2;color:#33251b;padding:8px 7px;border:1px solid transparent;border-radius:8px;min-height:48px;font-weight:700;font-size:13px}
+#stage .stage-add-menu button:hover,#stage .stage-add-menu button:focus-visible{background:#e9d8c0;border-color:#c3a37d}
+#stage .stage-add-menu button>span:first-child{font-size:23px;text-align:center;color:#83542e}
+#stage .stage-add-menu small{display:block;color:#685541;font-size:11px;font-weight:500;line-height:1.3}
+@media(max-width:700px){#stage .stage-add{right:7px;bottom:36px}#stage .stage-add-trigger{font-size:12px;padding:7px 9px;min-height:42px}#stage .stage-add-menu{max-height:calc(100% + 190px);width:min(230px,calc(100vw - 32px))}#stage:has(.speaker-stage-selection:not([hidden])) .stage-add{bottom:8px}#stage:has(.speaker-stage-selection:not([hidden])) .scene-legend{display:none}}

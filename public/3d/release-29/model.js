@@ -33,7 +33,7 @@ export const specs={
 };
 export const clone=x=>JSON.parse(JSON.stringify(x));
 export const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-export const initial=()=>({version:1,name:'Комната Hi-Fi',L:5.4,W:4.1,H:2.85,temp:20,type:'hifi',wall:'concrete',finish:'plaster',floor:'laminate',soft:false,seatType:'chair',seatVariant:'',seatColor:'',system:'2.0',orientation:'front',speakerType:'auto',speakerCatalogId:'',speakerModel:'',speakerDimensions:{},speakerDiameterOverride:null,studioStandPreference:'',monitorInches:5,treatmentPreset:'',xo:80,phase:0,symmetric:true,Ls:{x:1.05,z:.70,y:1.15},Rs:{x:3.05,z:.70,y:1.15},ear:{x:2.05,z:3.15,y:1.18},sub:{x:.69,z:1.28,y:.23},qty:{side:4,front:2,ceiling:2,rear:0,trap:4,tube:0,tubeMembrane:0,tallPanel:0,genvoice:0,membraneMulti:0,diffuser:2,gobo:0,screen:0},screenSections:3,presetSizing:{},colors:{panel:'#8d9f9e',trap:'#566968',diffuser:'#b9895f',wall:'#c9cecb',floor:'#a9825d'},theme:'neutral',prices:{},dimensions:{},absorption:{},manualPlacements:[],itemOverrides:{},furniture:[],frequency:60,mapStyle:'flatness',mapSource:'system',mapHeight:'ear',view:'room',camera:'orbit',night:false,rayZone:'all',raySource:'both',chart:'bass'});
+export const initial=()=>({version:1,name:'Комната Hi-Fi',L:5.4,W:4.1,H:2.85,temp:20,type:'hifi',wall:'concrete',finish:'plaster',floor:'laminate',soft:false,seatType:'chair',seatVariant:'',seatColor:'',system:'2.0',orientation:'front',speakerType:'auto',speakerCatalogId:'',speakerModel:'',speakerDimensions:{},speakerDiameterOverride:null,studioStandPreference:'',monitorInches:5,treatmentPreset:'',xo:80,phase:0,symmetric:true,Ls:{x:1.05,z:.70,y:1.15},Rs:{x:3.05,z:.70,y:1.15},ear:{x:2.05,z:3.15,y:1.18},sub:{x:.69,z:1.28,y:.23},qty:{side:4,front:2,ceiling:2,rear:0,trap:4,tube:0,tubeMembrane:0,tallPanel:0,genvoice:0,membraneMulti:0,diffuser:2,gobo:0,screen:0},screenSections:3,presetSizing:{},colors:{panel:'#d2c3ad',trap:'#426a9d',diffuser:'#b9895f',wall:'#c9cecb',floor:'#a9825d'},theme:'neutral',prices:{},dimensions:{},absorption:{},manualPlacements:[],itemOverrides:{},furniture:[],frequency:60,mapStyle:'flatness',mapSource:'system',mapHeight:'ear',view:'room',camera:'orbit',night:false,rayZone:'all',raySource:'both',chart:'bass'});
 export const speed=s=>331.3+.606*s.temp;
 export const volume=s=>s.W*s.L*s.H;
 export const surface=s=>2*(s.W*s.L+s.W*s.H+s.L*s.H);
@@ -330,7 +330,7 @@ export function optimize(s){
  }
  const source=normalize(s),stereoSeen=new Set(),fixedPins=acousticLayout(source).placed.filter(p=>p.manual);
  function offer(n,withCurrent=false){
-  if(n.type==='cinema')constrainCinema(n);
+  if(n.type==='cinema')constrainCinema(n,{protectScreen:true});
   if(!stereoAdmissible(n))return;
   const sk=stereoSearchKey(n);if(stereoSeen.has(sk))return;stereoSeen.add(sk);stereoCount++;
   if(n.system!=='2.1'){evaluate(n);return;}

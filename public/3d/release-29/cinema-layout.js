@@ -17,12 +17,17 @@ export function cinemaScreen(s){
 function trapDepth(s){return Math.max(s.qty?.trap?(s.dimensions?.trap?.d||.5):0,s.qty?.tube?(s.dimensions?.tube?.w||.4):0,s.qty?.tubeMembrane?(s.dimensions?.tubeMembrane?.w||.4):0);}
 export function cinemaSpeakerBounds(s){
  const f=orientationFrame(s),sc=cinemaScreen(s),rr=speakerRadii(s),margin=rr.r+.025,needed=sc.w/2+rr.body+.045;
- let front=Math.max(.32,trapDepth(s)+rr.body+.075,sc.v+(f.id==='corner'?rr.r+.1:0));
- if(f.id==='corner'){const want=needed+margin*Math.SQRT2;front=Math.max(front,want);}
+ // The screen projection is a recommended *preset* clearance, not a
+ // physical wall across the floor. Prevent cabinet/screen collisions by
+ // depth, and allow L/R to be repositioned independently within the room.
+ // A user who places a speaker in the viewing cone receives a warning.
+ let front=Math.max(.32,trapDepth(s)+rr.r+.075,sc.v+rr.r+.055);
+ if(f.id==='corner')front=Math.max(front,needed+margin*Math.SQRT2);
  front=clamp(front,.28,Math.max(.28,f.length-1.0));
- const ear=toLocal(s,s.ear),rear=Math.max(front,Math.min(f.length-.4,ear.v-.48));
- const maxOff=lateralLimit(s,front,margin),minOff=Math.min(maxOff,needed);
- return {xMin:f.width/2-maxOff,xMax:f.width/2-minOff,front,rear,minOff,maxOff,needed,margin};
+ const ear=toLocal(s,s.ear),seat=orientedFurniture(s,'seat'),seatFront=ear.v+.04-seat.d/2;
+ const rear=Math.max(front,Math.min(f.length-margin,seatFront-rr.r-.045));
+ const pairClearance=rr.r+.055,maxOff=lateralLimit(s,front,margin),minOff=Math.min(maxOff,pairClearance);
+ return {xMin:f.width/2-maxOff,xMax:f.width/2-minOff,front,rear,minOff,maxOff,needed,pairClearance,margin};
 }
 function cornerConflict(s,p,margin){
  const tw=Math.max(s.qty?.trap?(s.dimensions?.trap?.w||.5):0,s.qty?.tube?(s.dimensions?.tube?.w||.4):0,s.qty?.tubeMembrane?(s.dimensions?.tubeMembrane?.w||.4):0),td=trapDepth(s);
@@ -36,10 +41,10 @@ function subConflict(s,p){
  if(distanceToOrientedRect(p,orientedFurniture(s,'seat'))<r+.05)return true;
  return false;
 }
-export function constrainCinema(s){
+export function constrainCinema(s,{protectScreen=false}={}){
  const b=cinemaSpeakerBounds(s);
  for(const k of ['Ls','Rs']){
-  const p=s[k],q=toLocal(s,p),left=k==='Ls',v=clamp(q.v,b.front,b.rear),maxOff=lateralLimit(s,v,b.margin),minOff=Math.min(maxOff,b.needed),u=(left?-1:1)*clamp(Math.abs(q.u),minOff,maxOff);
+  const p=s[k],q=toLocal(s,p),left=k==='Ls',v=clamp(q.v,b.front,b.rear),maxOff=lateralLimit(s,v,b.margin),minOff=Math.min(maxOff,protectScreen?b.needed:b.pairClearance),sign=left?-1:1,u=sign*clamp(sign*q.u,minOff,maxOff);
   const g=speakerGeometry(s,k),w=fromLocal(s,{u,v,y:g.axis});Object.assign(p,w);
  }
  if(s.symmetric){s.Rs=mirrorPoint(s,s.Ls);}
@@ -64,13 +69,13 @@ export function cinemaPreset(s,preset){
  const near=v+base/(2*Math.tan(70*Math.PI/360)),far=v+base/(2*Math.tan(50*Math.PI/360));
  const target=preset==='classic'?Math.min(ideal,f.length*.38):preset==='living'?Math.max(ideal,f.length*.62):ideal;
  s.ear=fromLocal(s,{u:0,v:clamp(clamp(target,near,far),.65,f.length-.5),y:s.ear.y});
- return constrainCinema(s);
+ return constrainCinema(s,{protectScreen:true});
 }
 export function cinemaWarnings(s){
  const warnings=[],sc=cinemaScreen(s),rr=speakerRadii(s);
  for(const k of ['Ls','Rs']){
   const p=s[k],u=toLocal(s,p).u,left=k==='Ls';
-  if(left?u+rr.body>sc.uLeft-.02:u-rr.body<sc.uRight+.02)warnings.push('Колонка находится в проекции экрана.');
+  if(left?u+rr.body>sc.uLeft-.02:u-rr.body<sc.uRight+.02)warnings.push('Колонка перекрывает часть экрана; сдвиньте её в сторону для просмотра.');
   if(cornerConflict(s,p,rr.body+.02))warnings.push('Колонка близка к угловой ловушке.');
  }
  if(s.system==='2.1'&&subConflict(s,s.sub))warnings.push('Не удалось найти свободное место для сабвуфера.');

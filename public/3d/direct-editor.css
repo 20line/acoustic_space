@@ -18,3 +18,9 @@
 .furniture-pending-hint button{font-size:12px;padding:6px 9px}
 .direct-panel-turn{margin:.65rem 0}.direct-panel-turn[hidden]{display:none}.direct-panel-turn>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;margin:.4rem 0}.direct-panel-turn button{font-size:.76rem;padding:.45rem .3rem}.direct-panel-turn button.active{background:#9cd45c;color:#182510;border-color:#9cd45c}.direct-panel-turn small{font-size:.69rem;color:var(--muted,#bbc8cb)}
 .direct-apply-all[hidden]{display:none}.direct-apply-all{display:grid;gap:4px;padding-top:8px;margin-top:8px;border-top:1px solid #736555}.direct-apply-all button{width:100%;border-color:#e6ba86;color:#ffe0b6;background:#49392c}.direct-apply-all small{font-size:.69rem;color:#cbbdab}
+.direct-color-all{margin:8px 0}.direct-color-all[hidden]{display:none}.direct-color-all button{width:100%;white-space:normal}
+#treatmentSelection{flex-wrap:wrap;max-width:min(86%,680px)}
+#treatmentSelection>div:first-child{min-width:120px;flex:1}
+#treatmentSelection button[hidden]{display:none}
+@media(max-width:700px){#treatmentSelection{max-width:83%;gap:4px}#treatmentSelection>div:first-child{flex-basis:100%}#treatmentSelection button{min-height:32px}}
+.direct-color-all{display:grid;gap:6px}.direct-color-all small{font-size:.76rem}.direct-swatches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.direct-swatches button{background:var(--swatch);border:1px solid #c0a789;height:30px;padding:0;min-height:30px;border-radius:6px}.direct-swatches button:focus-visible{outline:2px solid #dcb771;outline-offset:2px}

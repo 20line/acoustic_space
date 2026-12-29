@@ -97,3 +97,8 @@ body>header .brand strong{color:#2c241d}
 #consultationDialog textarea::placeholder{color:#827264}
 #consultationDialog .consult-contact,#consultationDialog [data-stage]:not(:disabled){background:#7a4e2e;color:#fff9ef}
 #consultationDialog .consult-head h2{font-size:clamp(23px,3vw,30px)}
+/* A swatch is the actual fabric colour, not an ordinary cream action button. */
+#stage .direct-editor header{background:#e8d8c3!important;color:#39291e!important;border-radius:8px;padding:5px 8px}
+#stage .direct-editor header strong{color:#39291e!important}
+#stage .direct-editor .direct-swatches button{background:var(--swatch)!important;color:transparent;border:1px solid #927759!important}
+#stage .direct-editor .direct-swatches button:focus-visible{outline:2px solid #43301f;outline-offset:2px}

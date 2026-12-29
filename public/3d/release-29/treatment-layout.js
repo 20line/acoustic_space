@@ -283,6 +283,39 @@ export function priorities(s){const rt=rt60(s),target=s.type==='studio'?.35:s.ty
 
 // Transactional per-piece editing. Draft rotation is allowed to be invalid in
 // the UI; confirmation checks final pose with all untouched items retained.
+// Search the selected mounting surface only, closest to the requested point.
+// Snapping handles edges; collision checks ensure no existing item is moved.
+function nearestPanelPose(s,k,id,old,occupied,limit){
+ const horizontal=old.zone==='ceiling',a=horizontal||!['left','right'].includes(old.zone)?'x':'z',b=horizontal?'z':'y';
+ const spanA=a==='x'?s.W:s.L,spanB=b==='z'?s.L:s.H,d=mountedDim(s,k,id);
+ const xs=new Set([old[a],d.w/2,spanA-d.w/2]),ys=new Set([old[b],d.h/2,spanB-d.h/2]);
+ for(let v=Math.max(d.w/2,old[a]-limit);v<=Math.min(spanA-d.w/2,old[a]+limit)+.0001;v+=.08)xs.add(v);
+ for(let v=Math.max(d.h/2,old[b]-limit);v<=Math.min(spanB-d.h/2,old[b]+limit)+.0001;v+=.08)ys.add(v);
+ for(const q of occupied){if(q.zone!==old.zone)continue;const e=mountedDim(s,q.k,q.id);for(const n of [-1,1]){xs.add(q[a]+n*(e.w/2+d.w/2+.025));ys.add(q[b]+n*(e.h/2+d.h/2+.025));}}
+ const candidates=[],seen=new Set();for(const x of xs)for(const y of ys){const p=snapPlacement(s,k,old.zone,{...old,[a]:x,[b]:y},id);if(!p)continue;const dist=Math.hypot(p[a]-old[a],p[b]-old[b]);if(dist>limit+.001)continue;const key=p[a].toFixed(4)+'|'+p[b].toFixed(4);if(seen.has(key))continue;seen.add(key);candidates.push({p,dist});}
+ candidates.sort((x,y)=>x.dist-y.dist);
+ return candidates.find(({p})=>valid(s,p,occupied))?.p||null;
+}
+export function duplicatePanel(s,id){
+ const layout=layoutTreatment(s),old=layout.placed.find(p=>p.id===id);
+ if(!old||!canRotatePanel(old.k))return{ok:false,reason:'Выберите настенную или потолочную панель.'};
+ const k=old.k;if(s.qty[k]>=16)return{ok:false,reason:'Максимум 16 изделий этого типа.'};
+ const nextId=k+':'+s.qty[k],d=dim(s,k,id);
+ const next={...s,qty:{...s.qty,[k]:s.qty[k]+1},itemOverrides:{...s.itemOverrides,[nextId]:{w:d.w,h:d.h,d:d.d,...(d.color?{color:d.color}:{}),...(d.panelTurn===90?{panelTurn:90}:{})}}};
+ const current=layout.placed.map(p=>({...p,manual:true}));
+ const p=nearestPanelPose(next,k,nextId,old,current,Math.hypot(s.L,s.W,s.H));
+ if(!p)return{ok:false,reason:'На этой поверхности нет свободного места для копии. Переместите панель или выберите другую стену.'};
+ next.manualPlacements=[...current,{...p,manual:true}];
+ const mounted=layoutTreatment(next).placed;
+ if(![...current,p].every(q=>mounted.some(r=>r.id===q.id&&r.zone===q.zone&&Math.hypot(r.x-q.x,r.y-q.y,r.z-q.z)<.001)))return{ok:false,reason:'Копия нарушает расстановку. Ничего не изменено.'};
+ return{ok:true,state:next,id:nextId,placement:p,duplicated:true};
+}
+export function recolorTreatmentGroup(s,id,color,all=true){
+ const k=idKey(id);if(!specs[k]||!/^#[0-9a-f]{6}$/i.test(color)||!layoutTreatment(s).placed.some(p=>p.id===id))return{ok:false,reason:'Выберите изделие и допустимый цвет.'};
+ const keys=['side','front','rear'].includes(k)?['side','front','rear']:[k],itemOverrides={...s.itemOverrides};if(!all){itemOverrides[id]={...itemOverrides[id],color};return{ok:true,state:{...s,itemOverrides},id,colorCount:1};}let count=0;
+ for(const type of keys)for(let i=0;i<s.qty[type];i++){const key=type+':'+i;itemOverrides[key]={...itemOverrides[key],color};count++;}
+ return{ok:true,state:{...s,itemOverrides},id,colorCount:count};
+}
 export function editTreatment(s,id,overrides={}){
  const layout=layoutTreatment(s),old=layout.placed.find(p=>p.id===id);
  if(!old)return {ok:false,reason:'Изделие не найдено'};
@@ -294,15 +327,16 @@ export function editTreatment(s,id,overrides={}){
  const next={...s,itemOverrides:{...s.itemOverrides,[id]:entry}},d=dim(next,k,id),point={...old};
  if(overrides.rot!==undefined&&old.zone==='floor'&&['gobo','screen'].includes(k)){if(!Number.isFinite(+overrides.rot))return {ok:false,reason:'Некорректный угол поворота.'};point.rot=+overrides.rot;}
  if(old.zone==='corner')point.y=old.y-prev.h/2+d.h/2;
- const p=snapPlacement(next,k,old.zone,point,id),current=layout.placed.filter(q=>q.id!==id).map(q=>({...q}));
+ let p=snapPlacement(next,k,old.zone,point,id);const current=layout.placed.filter(q=>q.id!==id).map(q=>({...q}));
  const turning=canRotatePanel(k)&&overrides.panelTurn!==undefined&&+overrides.panelTurn!==(s.itemOverrides?.[id]?.panelTurn||0);
- const shiftedAlongSurface=p&&(old.zone==='ceiling'?Math.hypot(p.x-old.x,p.z-old.z):['left','right'].includes(old.zone)?Math.hypot(p.y-old.y,p.z-old.z):Math.hypot(p.x-old.x,p.y-old.y))>.001;
- if(!p||old.zone==='floor'&&Math.hypot(p.x-old.x,p.z-old.z)>.001||turning&&shiftedAlongSurface)return {ok:false,reason:'Изделие выходит за границы комнаты. Сначала переместите его на свободное место.',placement:{...old,rot:point.rot,panelTurn:entry.panelTurn}};
+ // A 90° turn may require a small slide near an edge or another panel.
+ if(turning&&(!p||!valid(next,p,current)))p=nearestPanelPose(next,k,id,old,current,Math.min(.85,Math.max(d.w,d.h)/2+.15));
+ if(!p||old.zone==='floor'&&Math.hypot(p.x-old.x,p.z-old.z)>.001)return {ok:false,reason:'Изделие выходит за границы комнаты. Сначала переместите его на свободное место.',placement:{...old,rot:point.rot,panelTurn:entry.panelTurn}};
  if(!valid(next,p,current))return{ok:false,reason:'Изделие задевает другое изделие, мебель, окно или стену.',placement:p};
  next.manualPlacements=[...current,p].map(q=>({...q,manual:true}));
  const result=layoutTreatment(next);
  if(!result.placed.some(q=>q.id===id&&q.manual)||current.some(q=>!result.placed.some(r=>r.id===q.id&&r.zone===q.zone&&Math.hypot(r.x-q.x,r.y-q.y,r.z-q.z)<.001)))return {ok:false,reason:'Изменение нарушает расположение других изделий.',placement:p};
- return {ok:true,state:next,id,placement:p};
+ return {ok:true,state:next,id,placement:p,shifted:turning&&Math.hypot(p.x-old.x,p.y-old.y,p.z-old.z)>.001};
 }
 
 // Copy just the physical dimensions to a product family. The standard
