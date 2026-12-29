@@ -92,3 +92,8 @@ body>header .brand strong{color:#2c241d}
 .line-cost small,.line-cost b{color:#5d4229!important}
 .viewport-head .seg,.chart-toolbar .seg,.analysis .seg{background:#e8d9c5;border-color:#c3ad90}
 .viewport-head .seg button:not(.active),.analysis .seg button:not(.active){color:#5a432e;background:transparent}
+#consultationDialog .consult-head small,#consultationDialog [data-fallback],#consultationDialog .consult-privacy{color:#6b5140}
+#consultationDialog textarea{background:#fffaf4;color:#2c241d;border-color:#c7b49c}
+#consultationDialog textarea::placeholder{color:#827264}
+#consultationDialog .consult-contact,#consultationDialog [data-stage]:not(:disabled){background:#7a4e2e;color:#fff9ef}
+#consultationDialog .consult-head h2{font-size:clamp(23px,3vw,30px)}
