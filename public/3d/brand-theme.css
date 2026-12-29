@@ -82,3 +82,13 @@ footer{color:#6d5f51}
 .mode-card.active .mode-frequency,.mode-card.active .mode-kind,.mode-card.active>small,.mode-card.active b{color:#fff9ef!important}
 .speaker-picture-card.active span,.speaker-picture-card.active b,.speaker-picture-card.active small{color:#fff9ef!important}
 .setup-body .setup-actions button.primary,.consult-shell .primary{color:#fff9ef;background:#7a4e2e}
+/* Final visual-QA corrections: keep every selected label and price legible. */
+body>header:not(.furniture-card header){background:#FCF9F3f5;border-bottom-color:#d5c6b0;box-shadow:0 6px 26px -18px #241b1470}
+body>header .brand strong{color:#2c241d}
+.engineering-notice>strong,.visual-notice>strong{color:#704726!important}
+.workflow>button.selected{background:#7a4e2e!important;color:#fff9ef!important;border-color:#7a4e2e!important}
+.workflow>button.selected b,.workflow>button.selected span{color:#fff9ef!important}
+.line-cost{background:#f0e2d0!important;border:1px solid #ceb89d;color:#704726!important}
+.line-cost small,.line-cost b{color:#5d4229!important}
+.viewport-head .seg,.chart-toolbar .seg,.analysis .seg{background:#e8d9c5;border-color:#c3ad90}
+.viewport-head .seg button:not(.active),.analysis .seg button:not(.active){color:#5a432e;background:transparent}
