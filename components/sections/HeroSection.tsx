@@ -80,6 +80,9 @@ export function HeroSection() {
               <Link href="/catalog" className="btn btn-light">
                 В каталог
               </Link>
+              <Link href="/3d" className="btn btn-ghost-light">
+                3D-калькулятор
+              </Link>
               <Link href="/contacts" className="btn btn-ghost-light">
                 Рассчитать проект
               </Link>

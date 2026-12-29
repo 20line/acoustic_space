@@ -32,6 +32,7 @@ export const NAV_ITEMS: NavItem[] = [
     labelEn: 'Tools',
     href: '/room-designer',
     children: [
+      { label: '3D-калькулятор акустики', labelEn: '3D Acoustic Lab', href: '/3d' },
       { label: 'Акустический проект помещения', labelEn: 'Room Designer', href: '/room-designer' },
       { label: 'Калькулятор стоимости', labelEn: 'Cost Calculator', href: '/calculator' },
       { label: 'Калькулятор диффузора Шрёдера (QRD)', labelEn: 'Schroeder / QRD Calculator', href: '/diffuser' },
@@ -45,6 +46,7 @@ export const NAV_ITEMS: NavItem[] = [
 // Compact list for the mobile menu quick-access grid (calculators are otherwise
 // only reachable from the footer, which sits very deep on phones).
 export const MOBILE_TOOLS = [
+  { label: '3D-калькулятор акустики', href: '/3d', icon: '⬡' },
   { label: 'Стоимость обработки', href: '/calculator', icon: '₽' },
   { label: 'Диффузор Шрёдера (QRD)', href: '/diffuser', icon: '▦' },
   { label: 'Диффузор Skyline', href: '/skyline', icon: '⛰' },
@@ -76,6 +78,7 @@ export const FOOTER_LINKS = {
     { label: 'Контакты', href: '/contacts' },
   ],
   tools: [
+    { label: '3D-калькулятор акустики', href: '/3d' },
     { label: 'Акустический проект помещения', href: '/room-designer' },
     { label: 'Калькулятор стоимости', href: '/calculator' },
     { label: 'Калькулятор QRD', href: '/diffuser' },
