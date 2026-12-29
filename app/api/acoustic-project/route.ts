@@ -17,7 +17,16 @@ const schema=z.object({
 export async function POST(req:NextRequest) {
   if(!rateLimit('acoustic-project:'+getClientIp(req),3,60_000)) return NextResponse.json({error:'Слишком много заявок. Попробуйте через минуту.'},{status:429})
   const origin=req.headers.get('origin')
-  if(origin!==req.nextUrl.origin) return NextResponse.json({error:'Недопустимый источник заявки.'},{status:403})
+  // NextRequest.nextUrl may use the internal server hostname rather than
+  // the public Host behind Vercel. Compare the browser's Origin to Host.
+  let sameOrigin=false
+  try {
+    const url=new URL(origin??'')
+    sameOrigin=url.origin===origin && url.host.toLowerCase()===req.headers.get('host')?.toLowerCase() &&
+      (url.protocol==='https:' || (process.env.NODE_ENV!=='production' && url.protocol==='http:')) &&
+      req.headers.get('sec-fetch-site')!=='cross-site'
+  } catch { /* malformed Origin */ }
+  if(!sameOrigin) return NextResponse.json({error:'Недопустимый источник заявки.'},{status:403})
   const size=Number(req.headers.get('content-length'))
   if(Number.isFinite(size)&&size>MAX_PROJECT_FILES+65536) return NextResponse.json({error:'Вложения слишком большие.'},{status:413})
   if(!(req.headers.get('content-type')||'').includes('multipart/form-data')) return NextResponse.json({error:'Неверный формат заявки.'},{status:400})
