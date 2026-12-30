@@ -39,7 +39,8 @@ export default function PrivacyPage() {
             Редакция от 1 сентября 2026 г.
           </p>
 
-          <div className="prose max-w-none space-y-8" style={{ color: 'var(--ink)' }}>
+          <p className="as-legal-note">Юридические документы доступны на русском языке.</p>
+          <div data-l10n-ignore lang="ru" className="prose max-w-none space-y-8" style={{ color: 'var(--ink)' }}>
             <section>
               <h2 className="mb-3 text-[20px] font-semibold" style={{ fontFamily: 'var(--font-cormorant)' }}>
                 1. Общие положения

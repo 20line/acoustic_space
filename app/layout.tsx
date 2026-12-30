@@ -5,6 +5,7 @@ import { buildMetadata, defaultStructuredData } from '@/lib/metadata'
 import { CartProvider } from '@/context/CartContext'
 import { CartDrawer } from '@/components/cart/CartDrawer'
 import { NextAuthProvider } from '@/providers/NextAuthProvider'
+import { LocalizationRuntime } from '@/components/layout/LocalizationRuntime'
 import { CookieBanner } from '@/components/ui/CookieBanner'
 import { YandexMetrika } from '@/components/analytics/YandexMetrika'
 import '@/styles/globals.css'
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <CartProvider>
               {children}
               <CartDrawer />
+              <LocalizationRuntime />
               <CookieBanner />
             </CartProvider>
           </NextAuthProvider>

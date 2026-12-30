@@ -12,3 +12,5 @@
 .close{border:1px solid #c9b79c;border-radius:8px;background:#fffaf4;min-height:36px;min-width:36px;font-size:22px;line-height:1;color:#6b4225}
 .close:disabled{opacity:.5}
 @media(max-width:600px){.bar{min-height:34px;padding:2px 9px;gap:9px}.title{font-size:14px;overflow:hidden;text-overflow:ellipsis}.back{font-size:11px;min-height:29px}.resume{font-size:11px;white-space:normal;line-height:1.15;max-width:85px}.dialogBody{padding:15px}.dialog{width:calc(100vw - 14px);max-height:calc(100dvh - 14px)}}
+
+.bar :global(.as-lab-language){margin-left:auto;flex-shrink:0}.bar :global(.as-lab-language select){max-width:90px;min-height:26px;font-size:11px}.bar .resume{margin-left:0}@media(max-width:600px){.bar :global(.as-lab-language select){max-width:68px}.bar{gap:6px}.bar .title{min-width:0}}

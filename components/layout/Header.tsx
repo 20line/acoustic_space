@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { LanguageSelect } from './LanguageSelect'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScroll } from '@/hooks/useScroll'
@@ -109,7 +110,7 @@ export function Header({ transparent = false }: HeaderProps) {
       {/* Transparent hero header */}
       {transparent && (
         <header className="absolute inset-x-0 top-0 z-50 text-white">
-          <div className="text-center pb-3 pt-6">
+          <div className="relative text-center pb-3 pt-6">
             <Link
               href="/"
               className="inline-block text-[clamp(28px,4.4vw,46px)] font-semibold tracking-[0.34em] text-white"
@@ -117,26 +118,28 @@ export function Header({ transparent = false }: HeaderProps) {
             >
               ACOUSTIC SPACE
             </Link>
+            <div className="as-studio-signature">Студия Георгия Шхунянца</div>
           </div>
           <nav
             className="border-t border-b"
             style={{ borderColor: 'var(--line-light)' }}
           >
             <div className="wrap flex h-14 items-center justify-between">
-              <div className="hidden items-center gap-10 sm:flex">
+              <div className="hidden items-center gap-5 lg:flex">
                 {NAV_ITEMS.map((item) => (
                   <DropdownMenu key={item.href} item={item} light />
                 ))}
               </div>
               <a
                 href={'tel:' + phoneRaw}
-                className="hidden text-[13px] tracking-[0.04em] text-white/80 transition-opacity hover:text-white sm:block"
+                className="hidden text-[13px] tracking-[0.04em] text-white/80 transition-opacity hover:text-white xl:block"
               >
                 {phone}
               </a>
+              <LanguageSelect light />
               <button
                 onClick={() => setMobileOpen(true)}
-                className="flex flex-col gap-[5px] p-1.5 sm:hidden ml-auto"
+                className="flex flex-col gap-[5px] p-1.5 lg:hidden ml-auto"
                 aria-label="Меню"
               >
                 <span className="block h-[2px] w-6 bg-white" />
@@ -160,7 +163,7 @@ export function Header({ transparent = false }: HeaderProps) {
         animate={{ y: scrolled ? 0 : -100 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="wrap flex h-[66px] items-center justify-between gap-6">
+        <div className="wrap as-mini-header flex h-[66px] items-center justify-between gap-3">
           <Link
             href="/"
             className="flex-shrink-0 flex items-center gap-2.5"
@@ -173,20 +176,20 @@ export function Header({ transparent = false }: HeaderProps) {
               акустика
             </span>
             <span
-              className="text-2xl font-semibold tracking-[0.22em]"
+              className="text-[clamp(16px,2.1vw,24px)] font-semibold tracking-[0.16em]"
               style={{ fontFamily: 'var(--font-cormorant)', color: 'var(--ink)' }}
             >
               ACOUSTIC SPACE
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav className="hidden items-center gap-5 2xl:flex">
             {NAV_ITEMS.map((item) => (
               <DropdownMenu key={item.href} item={item} />
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="as-mini-actions flex items-center gap-3">
             <a
               href={'tel:' + phoneRaw}
               className="hidden text-[13px] font-medium transition-colors hover:text-accent lg:block"
@@ -194,6 +197,7 @@ export function Header({ transparent = false }: HeaderProps) {
             >
               {phone}
             </a>
+            <LanguageSelect />
             <SearchButton light={false} />
             <AccountButton />
             <CartButton />
@@ -206,7 +210,7 @@ export function Header({ transparent = false }: HeaderProps) {
             </button>
             <button
               onClick={() => setMobileOpen(true)}
-              className="flex flex-col gap-[5px] p-1.5 md:hidden"
+              className="flex flex-col gap-[5px] p-1.5 2xl:hidden"
               aria-label="Меню"
             >
               <span className="block h-[2px] w-6" style={{ background: 'var(--ink)' }} />

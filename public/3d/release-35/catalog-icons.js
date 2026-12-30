@@ -1,0 +1,21 @@
+// Compact product drawings, generated from the same shapes as the room model.
+// These are geometric illustrations, not claimed product photography.
+const icons={
+genvoice:'<path fill="#405754" d="M37 18 86 30v70L37 91z"/><path fill="#9eada1" d="M23 27 37 18 86 30 72 39z"/><path fill="url(#cloth)" d="M23 27 72 39v73L23 100z"/><path fill="#2f4540" d="M72 39 86 30v70l-14 12z"/>',
+membraneMulti:'<path fill="#354a45" d="M40 17 96 32v70L40 88z"/><path fill="#88998c" d="M19 30 40 17 96 32 75 45z"/><path fill="url(#cloth)" d="M19 30 75 45v71L19 101z"/><path fill="#2c403a" d="M75 45 96 32v70l-21 14z"/>',
+
+ panel:'<path fill="#405754" d="M37 18 81 29v72L37 91z"/><path fill="#738e86" d="M37 18 26 24v72l11-5z"/><path fill="url(#cloth)" d="M26 24 72 35v72L26 96z"/><path fill="#a2b3a5" d="m26 24 11-6 44 11-9 6z"/><path fill="#172c2a" d="m72 35 9-6v72l-9 6z"/>',
+ ceiling:'<path stroke="#6b7675" stroke-width="1.8" d="M36 8v29M84 8v38"/><path fill="#869b8d" d="m17 48 53-25 43 23-53 26z"/><path fill="url(#cloth)" d="m17 48 43 24v10L17 58z"/><path fill="#425c55" d="m60 72 53-26v11L60 82z"/><path stroke="#e1e8dc" stroke-opacity=".6" d="m17 48 43 24 53-26"/>',
+ trap:'<path fill="#405752" d="M31 25 86 41v64L31 90z"/><path fill="url(#cloth)" d="M31 25 16 53v63l70-11V41z"/><path fill="#9eb1a3" d="M31 25 86 41 16 53z"/><path fill="#667d71" d="M16 53 31 25v65l-15 26z"/>',
+ tube:'<path fill="url(#cylinder)" d="M27 27v69c0 11 15 18 35 18s35-7 35-18V27z"/><ellipse cx="62" cy="27" rx="35" ry="15" fill="#80998b"/><ellipse cx="62" cy="27" rx="34" ry="14" fill="url(#cloth)" opacity=".8"/><path d="M27 66c0 9 15 15 35 15s35-6 35-15" stroke="#516962" stroke-width="1.5" fill="none" opacity=".8"/>',
+ diffuser:'<g transform="translate(24 22) skewY(10)"><rect width="72" height="76" rx="2" fill="#6f4528"/>'+Array.from({length:36},(_,i)=>{const x=i%6*12,y=Math.floor(i/6)*12,d=(i*17+i%6*11)%4;return '<path d="M'+x+' '+y+'h11v11H'+x+'z" fill="'+['#b48757','#d0a675','#8b5933','#e0bc89'][d]+'"/><path d="M'+x+' '+y+'h11l-2 -3H'+(x+2)+'z" fill="#f3cb92" opacity=".65"/><path d="M'+(x+11)+' '+y+'v11l-2 2V'+(y+2)+'z" fill="#5b3b24" opacity=".7"/>'}).join('')+'</g>',
+ gobo:'<path stroke="#536461" stroke-width="6" stroke-linecap="round" d="m40 97-15 12m54-7 12 12M40 95l36 7"/><path fill="url(#cloth)" d="M34 14 78 24v77l-44-11z"/><path fill="#384b45" d="m78 24 8-4v77l-8 4z"/><path fill="#a9b5a8" d="m34 14 8-4 44 10-8 4z"/>',
+ screen:'<path fill="#3c544d" d="m14 32 30-10v75l-30 13z"/><path fill="url(#cloth)" d="m44 22 32 14v73L44 97z"/><path fill="#526e61" d="m76 36 31-12v75l-31 10z"/><path stroke="#3b514b" stroke-width="2.8" d="M44 22v75M76 36v73"/><path stroke="#a3b8a8" stroke-width="2" d="m14 32 30-10 32 14 31-12"/>'
+};
+export function catalogIcon(k,sections=3){
+ const key=['side','front','rear','panel','tallPanel'].includes(k)?'panel':k;
+ const tubeDrawing=k==='tubeMembrane'?icons.tube+'<path d="M27 67c0 9 15 15 35 15s35-6 35-15" stroke="#bf9a69" stroke-width="3" fill="none"/>':null;
+ const screenDrawing=()=>{const n=[2,3,4].includes(+sections)?+sections:3,w=92/n;return Array.from({length:n},(_,i)=>{const a=16+i*w,b=a+w,ya=i%2===0?36:24,yb=i%2===0?24:36;return '<path d="M'+a+' '+ya+' '+b+' '+yb+'V'+(yb+73)+'L'+a+' '+(ya+73)+'z" fill="'+(i%2===0?'#526e61':'url(#cloth)')+'" stroke="#354d43" stroke-width="1"/><path d="M'+a+' '+ya+' '+b+' '+yb+'" stroke="#b1c6b7" fill="none" stroke-width="1.5"/>'}).join('')};
+
+ return `<svg viewBox="0 0 124 126" aria-hidden="true" focusable="false"><defs><linearGradient id="cylinder-${k}"><stop stop-color="#324b45"/><stop offset=".47" stop-color="#9aafa0"/><stop offset=".8" stop-color="#677f73"/><stop offset="1" stop-color="#344b44"/></linearGradient><pattern id="cloth-${k}" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#879f90"/><path d="M0 .5H3M.5 0V3" stroke="#d7e1d5" stroke-width=".28" opacity=".55"/></pattern></defs><rect x="3" y="3" width="118" height="120" rx="10" fill="#20312e"/><ellipse cx="63" cy="109" rx="43" ry="10" fill="#101c19" opacity=".55"/>${(key==='screen'?screenDrawing():tubeDrawing||icons[key]||icons.panel).replaceAll('url(#cloth)','url(#cloth-'+k+')').replaceAll('url(#cylinder)','url(#cylinder-'+k+')')}</svg>`;
+}

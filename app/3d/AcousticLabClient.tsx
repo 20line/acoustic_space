@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { ConsentCheckbox } from '@/components/ui/ConsentCheckbox'
+import { LanguageSelect } from '@/components/layout/LanguageSelect'
 import { Button } from '@/components/ui/Button'
 import styles from './lab-shell.module.css'
 import { LEAD_ACK, LEAD_MESSAGE, readProjectMessage, type StagedAcousticProject } from '@/lib/acoustic-project'
@@ -76,6 +77,7 @@ export default function AcousticLabClient() {
     <nav className={styles.bar} aria-label="Навигация по сайту">
       <a href="/" className={styles.back}>← На сайт</a>
       <h1 className={styles.title}>3D-калькулятор акустики</h1>
+      <LanguageSelect className="as-lab-language" />
       {project && !formOpen && <button type="button" className={styles.resume} onClick={()=>setFormOpen(true)}>Продолжить заявку</button>}
     </nav>
     <iframe ref={iframe} src="/3d/index.html" title="Интерактивная акустическая лаборатория" className={styles.frame} />

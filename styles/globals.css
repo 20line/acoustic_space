@@ -317,3 +317,21 @@
     border-color: var(--accent);
   }
 }
+
+/* International edition: restrained studio signature and origin mark. */
+.as-language-select{display:inline-flex;flex-shrink:0;align-items:center;gap:6px;border:1px solid #cfbca6;background:#fcf8f0;color:#6b4c35;padding:0 6px;border-radius:6px;max-width:132px}
+.as-language-select select{background:transparent;color:inherit;border:0;min-height:32px;max-width:105px;font:600 11px/1.2 var(--font-manrope),sans-serif;outline-offset:3px;cursor:pointer}
+.as-language-select select option{background:#fcf8f0;color:#3b2b21}
+.as-language-light{border-color:rgba(255,255,255,.4);background:rgba(25,18,12,.23);color:#fff;backdrop-filter:blur(8px)}
+.as-studio-signature{font-family:var(--font-manrope),sans-serif;font-size:clamp(10px,1.4vw,14px);font-weight:500;letter-spacing:.085em;color:rgba(255,255,255,.9);margin-top:3px}
+.as-origin-mark{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:650;letter-spacing:.15em;text-transform:uppercase;color:#fff4e3}
+.as-origin-line{height:1px;width:32px;background:rgba(255,242,219,.75)}
+.as-origin-dot{color:#e4ba83}.as-footer-origin{font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-top:8px;color:#865b3b;font-weight:650}
+html[lang=zh-CN] .display,html[lang=zh-CN] h1,html[lang=zh-CN] h2{font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif!important;letter-spacing:0!important}
+@media(max-width:720px){.as-language-select select{max-width:70px;font-size:10px}.as-language-select{gap:3px;padding:0 4px}.as-language-select svg{width:12px}.as-studio-signature{letter-spacing:.05em}.as-origin-mark{letter-spacing:.1em}}
+
+@media(max-width:480px){.as-mini-header{gap:4px;padding-left:9px!important;padding-right:9px!important}.as-mini-actions{gap:2px!important}.as-mini-actions>.as-language-select{margin-right:1px}.as-mini-actions>button{width:28px}.as-mini-header>a{min-width:0}.as-mini-header>a>span:last-child{font-size:14px;letter-spacing:.07em}}
+
+html:not([lang=ru]) .as-hero-title{font-size:clamp(38px,6.8vw,76px)}html[lang=zh-CN] .as-hero-title{font-size:clamp(38px,6vw,68px)}
+
+.as-legal-note{display:none}html:not([lang=ru]) .as-legal-note{display:block;color:#724828;background:#f1e4d1;border:1px solid #d5bda0;border-radius:8px;padding:12px 14px;margin:12px 0 22px;font-size:14px}

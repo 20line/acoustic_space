@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { BookOpen, Search, X } from 'lucide-react'
+import { products } from '@/data/products'
 
 type ProductResult = {
   type: 'product'
@@ -55,15 +56,30 @@ function SearchModal({ onClose }: { onClose: () => void }) {
   const [loading, setLoading] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
+  const searchVersion=useRef(0)
 
   useEffect(() => { inputRef.current?.focus() }, [])
 
   const search = useCallback(async (q: string) => {
-    if (q.length < 2) { setResults([]); return }
+    const version=++searchVersion.current
+    if (q.length < 2) { setResults([]); setLoading(false); return }
     setLoading(true)
-    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`)
-    setResults(await res.json())
-    setLoading(false)
+    const localizer = (window as Window & { acousticLocalization?: {translate:(text:string)=>string} }).acousticLocalization
+    const fold = (s:string) => s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
+    const terms=fold(q).split(/\s+/).filter(Boolean)
+    const local: ProductResult[]=products.filter(p=>{
+      const labels=[p.name,p.tagline,p.description,p.category,...(p.tags||[])]
+      const hay=fold(labels.map(v=>v+' '+(localizer?.translate(v)||v)).join(' '))
+      return terms.every(t=>hay.includes(t))
+    }).slice(0,8).map(p=>({type:'product',id:p.id,slug:p.slug,category:p.category,href:`/catalog/${p.category}/${p.slug}`,name:p.name,tagline:p.tagline,thumbnail:p.thumbnail,price:p.price,priceUnit:p.priceUnit}))
+    // Always return translated catalog matches, even when the blog database is unavailable.
+    setResults(local)
+    try{
+      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`)
+      const remote: SearchResult[] = res.ok ? await res.json() : []
+      if(version===searchVersion.current)setResults([...local,...remote.filter(r=>!local.some(p=>p.id===r.id))].slice(0,12))
+    }catch{ /* Local catalog matches remain available. */ }
+    finally { if(version===searchVersion.current)setLoading(false) }
   }, [])
 
   useEffect(() => {
