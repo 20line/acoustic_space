@@ -1,9 +1,9 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import * as M from '../public/3d/release-29/model.js';
-import { cinemaWarnings, cinemaSpeakerBounds, cinemaScreen } from '../public/3d/release-29/cinema-layout.js';
-import { speakerMode, speakerMovePatch } from '../public/3d/release-29/speaker-control.js';
-import { presetTreatment } from '../public/3d/release-29/treatment-presets.js';
+import * as M from '../public/3d/release-30/model.js';
+import { cinemaWarnings, cinemaSpeakerBounds, cinemaScreen } from '../public/3d/release-30/cinema-layout.js';
+import { speakerMode, speakerMovePatch } from '../public/3d/release-30/speaker-control.js';
+import { presetTreatment } from '../public/3d/release-30/treatment-presets.js';
 const near=(a,b,tol=1e-8)=>Math.abs(a-b)<tol;
 const create=(orientation='short',dims={},system='2.0')=>{
  let s=M.placement(M.normalize({...M.initial(),...dims,type:'cinema',seatType:'sofa',orientation,system}),'classic');
