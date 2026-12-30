@@ -1,0 +1,23 @@
+.sp-wrap{color:inherit;min-width:0;padding:16px;border:1px solid #343841;border-radius:12px;background:#171a20;margin:12px 0;font-size:13px}
+.sp-wrap h2,.sp-wrap h3{margin:0 0 8px;color:#e8e4dd;font-weight:650}.sp-wrap h2{font-size:20px}.sp-wrap h3{font-size:15px;margin-top:16px}
+.sp-heading,.sp-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sp-heading{justify-content:space-between;margin-bottom:12px}.sp-heading p,.sp-muted{font-size:12px;line-height:1.55;color:#aab1bf;margin:5px 0 9px}
+.sp-toolbar{padding:10px 0;align-items:flex-end}.sp-field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#b9bfcc;min-width:94px}
+.sp-wrap select,.sp-wrap input{min-width:0;max-width:100%;padding:7px;background:#101218;border:1px solid #444854;color:#ece9e2;border-radius:5px;font:inherit;box-sizing:border-box}.sp-wrap input[type=number]{width:75px}
+.sp-button{padding:8px 12px;border:1px solid #8e754e;color:#e8c790;background:#222119;border-radius:6px;cursor:pointer;font:inherit;white-space:nowrap}.sp-button:hover{background:#392e20}
+.sp-panels{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center}.sp-detail{background:#11141a;border:1px solid #353842;border-radius:8px;padding:12px}.sp-detail .sp-field{margin:4px 0 8px}
+.sp-plan,.sp-graph{display:block;width:100%;height:auto;background:#11141a;border:1px solid #303540;border-radius:6px}.sp-plan rect{fill:#252b34;stroke:#9b8a69;stroke-width:2}.sp-plan text,.sp-graph text{font:10px system-ui;fill:#dce1ea;pointer-events:none}
+.sp-plan g{cursor:pointer}.sp-plan circle{stroke:#fff;stroke-width:1;fill:#c4aa78}.sp-plan .sp-top circle{fill:#7765b8;stroke:#c8b8ff;stroke-dasharray:2 2}.sp-plan .sp-sub circle{fill:#617fbc}.sp-plan .sp-person circle{fill:#37af90}.sp-plan .sp-active circle{stroke:#ffffdb;stroke-width:3}.sp-plan g:focus{outline:none}.sp-plan g:focus circle{stroke:#fff;stroke-width:3}
+.sp-metrics{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.sp-metrics span{display:flex;flex-direction:column;min-width:95px;flex:1;background:#20242c;border-radius:5px;padding:8px;color:#aeb6c4;font-size:11px}.sp-metrics b{display:block;color:#f0e2c7;font-size:15px;font-weight:650;margin-top:4px}
+.sp-scroll{max-width:100%;overflow:auto}.sp-wrap table{border-collapse:collapse;min-width:max-content;width:100%;font-size:12px}.sp-wrap tr:nth-child(even){background:#22262d}.sp-wrap td,.sp-wrap th{padding:7px 8px;text-align:left;border-bottom:1px solid #353943;white-space:nowrap}.sp-wrap th{font-weight:550;color:#d4d7df}.sp-wrap th small{display:block;font-weight:400;color:#939eaf;font-size:10px}.sp-ok{color:#7ed4b4}.sp-warn{color:#efb76e}.sp-grid path{stroke:#383e48;stroke-width:.7}.sp-grid text{fill:#aeb6c4}.sp-legend{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+@media(max-width:650px){.sp-wrap{padding:10px}.sp-panels{grid-template-columns:minmax(0,1fr)}.sp-toolbar{gap:7px}.sp-heading h2{font-size:17px}.sp-wrap input[type=number]{width:66px}}
+.sp-plan .sp-point{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.sp-plan .sp-point.sp-dragging{cursor:grabbing}.sp-plan .sp-hit{fill:transparent!important;stroke:none!important;pointer-events:all}
+.sp-plan .sp-dot{pointer-events:none}.sp-plan [data-sp-ray]{pointer-events:none}
+.sp-plan-hint{margin:8px 0;color:#aab1bf;font-size:12px;line-height:1.55}.sp-plan-hint b{color:#e8c790}
+.sp-plan-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;margin:6px 0}.sp-plan-legend span:nth-child(1){color:#c4aa78}.sp-plan-legend span:nth-child(2){color:#c8b8ff}.sp-plan-legend span:nth-child(3){color:#89aaf0}.sp-plan-legend span:nth-child(4){color:#37af90}
+.sp-position{margin:8px 0;font-size:12px;font-variant-numeric:tabular-nums;color:#f0e2c7}
+/* A gesture starting inside the editor manipulates markers rather than the
+   document; page scrolling remains available everywhere outside the plan. */
+.sp-plan{touch-action:none}
+.sp-plan{max-height:560px;min-height:320px}.sp-plan-hint{font-size:13px;color:#dfd7ca}.sp-plan-legend{font-size:12px}
+@media(max-width:700px){.sp-plan{min-height:310px;max-height:460px}}

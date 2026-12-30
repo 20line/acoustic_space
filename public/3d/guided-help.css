@@ -1,0 +1,60 @@
+/* Guided entry, touch targets, and clean labels. This layer does not change rendering. */
+.guided-help[hidden],#reset[hidden]{display:none!important}
+.guided-help{
+  position:fixed;z-index:42;right:clamp(12px,2vw,28px);bottom:20px;width:min(360px,calc(100vw - 24px));
+  padding:15px 16px;box-shadow:0 12px 40px #33251d40;border:1px solid #c8b095;border-radius:16px;
+  background:#fffaf2;color:#30251d;display:grid;gap:7px;line-height:1.45
+}
+.guided-head{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#86502d;font-size:11px;letter-spacing:.07em;font-weight:800}
+.guided-head button{font-size:23px;line-height:1;padding:2px 8px;min-width:36px;border:0;background:#f1e4d4;color:#493426}
+.guided-help>b{font-size:18px;line-height:1.25;color:#33251d}
+.guided-help p{font-size:13px;margin:0;color:#5a4739}
+.guided-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:3px}
+.guided-actions button{white-space:normal;line-height:1.25;padding:8px;min-height:40px}
+.guided-actions .primary{background:#7a4e2e!important;color:#fff9ef!important;border-color:#7a4e2e}
+.guided-progress{height:4px;background:#e7d8c6;border-radius:9px;overflow:hidden}.guided-progress i{height:100%;display:block;background:#9c693e}
+.guided-highlight{outline:2px solid #ad794a!important;outline-offset:3px;scroll-margin-top:calc(var(--header-h,78px) + 10px)}
+.new-project-action{white-space:normal!important;line-height:1.2;max-width:175px;border-color:#9c7658!important;color:#724828!important;font-weight:700}
+body>header .actions{flex-wrap:wrap;justify-content:flex-end}
+body>header .actions button{min-width:0}
+.woofer-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:6px;margin:7px 0 12px}
+#stepControls .woofer-options button{display:flex;align-items:baseline;justify-content:center;gap:2px;min-height:42px;padding:8px 4px;font-weight:700;line-height:1.1;white-space:nowrap;overflow-wrap:normal}
+.woofer-options button small{font-weight:500;font-size:.73em;color:inherit}
+#restartDialog .setup-actions button{white-space:normal;min-width:0}
+#restartDialog .setup-body>button{white-space:normal;text-align:center;line-height:1.3}
+@media(max-width:1000px){body>header .actions{flex:1 1 auto}}
+@media(max-width:700px){
+ .guided-help{bottom:calc(68px + env(safe-area-inset-bottom));right:8px;left:auto;width:min(340px,calc(100vw - 16px));padding:12px;gap:6px}
+ .guided-help>b{font-size:16px}.guided-help p{font-size:13px}.guided-actions button{min-height:44px}
+ .guided-highlight{scroll-margin:10px 0 240px}
+ body>header{gap:7px!important}
+ body>header .brand{min-width:0}.header-meta{margin:0}
+ body>header .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;gap:5px}
+ body>header .actions button{font-size:12px;min-height:44px;padding:6px;max-width:none;white-space:normal;overflow-wrap:anywhere}
+ main{padding-block:12px}.intro{margin-bottom:10px}.intro h1{font-size:31px}.intro p{font-size:13px}
+ .intro .project{margin-top:8px}
+ .module-nav{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 5px;margin-bottom:8px;scrollbar-width:thin}
+ .module-nav button{flex:0 0 auto;white-space:nowrap;min-height:42px;padding:6px 10px}
+ .workflow{margin-bottom:8px;gap:5px}
+ .workflow button{min-height:44px;padding:5px 8px;font-size:12px}
+ .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .layout .workspace{display:contents}
+ .layout .viewport{order:0}
+ .layout .controls{order:1}
+ .layout .metrics{order:2}
+ .layout .analysis{order:3}
+ .controls{width:100%}
+ .woofer-options{grid-template-columns:repeat(auto-fit,minmax(53px,1fr))}
+ #stepControls .woofer-options button{min-height:44px}
+ #mobileNav button{color:#5a3f2a;background:#fff9ef;border-color:#c3ab8d}
+ #mobileNav button:active{color:#fff9ef;background:#7a4e2e}
+}
+@media(max-width:380px){.woofer-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.guided-help{transition:none}}
+.guided-help button:focus-visible,#restartDialog button:focus-visible{outline:2px solid #9a5c35;outline-offset:2px}
+@media(max-width:700px){.engineering-notice{margin:8px 0;padding:9px 10px}.engineering-notice span{line-height:1.35}.guided-head button{min-width:44px;min-height:44px}.guided-help p{font-size:14px}}
+@media(max-width:700px){
+ #stepControls .control-row:has([data-key=speakerType]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #stepControls .control-row [data-key=speakerType]{padding:10px 6px;white-space:normal;overflow-wrap:normal;word-break:normal;min-height:44px}
+ #stepControls .control-row [data-key=speakerType][data-value=auto]{grid-column:1/-1}
+}

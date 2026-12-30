@@ -1,0 +1,115 @@
+/* ACOUSTIC SPACE web identity — shared cream, walnut, espresso, Manrope.
+   Graph and 3D surfaces remain graphite for readable technical overlays. */
+:root{color-scheme:light;--bg:#F7F2EA;--surface:#FCF9F3;--surface2:#EBE0CE;--line:#cfc1ad;--ink:#2C241D;--muted:#6d5f51;--accent:#7A4E2E;--orange:#94501f;--shadow:0 12px 30px -15px rgba(44,30,18,.24);--brand-walnut:#7A4E2E;--brand-cream:#F7F2EA;--brand-sand:#EBE0CE;font-family:Manrope,system-ui,sans-serif;font-size:15px}
+body{background:radial-gradient(ellipse at 16% 0%,#e7d8c3 0,transparent 45%),linear-gradient(145deg,#F7F2EA,#FCF9F3 55%,#ede2d3);color:var(--ink)}
+body>header{background:#fcf9f3f5;border-bottom:1px solid #d5c6b0;box-shadow:0 6px 26px -18px #241b1470}
+.brand strong{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.13em;font-size:21px;font-weight:600}.brand small{letter-spacing:.14em;color:#755f4b}.mark i{background:#7A4E2E}.live-dot{background:#64806b}
+.intro h1,.section-top h2,.drawer-header h2,.setup-body h2,.consult-head h2,.dp-card h2,.fp-root h2,.sp-wrap h2,.ap-root h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:0;color:#2C241D}
+.intro h1{font-size:clamp(34px,4.2vw,52px);line-height:1.04}.section-top h2{font-size:27px}.eyebrow,.section-top small,.setup-eyebrow,.drawer-header small{color:#7A4E2E;letter-spacing:.17em;font-weight:700}
+.card,.method{background:linear-gradient(150deg,#fffdfa,#f7f2ea);border-color:#d6c8b7;box-shadow:var(--shadow);border-radius:16px}
+.controls{background:linear-gradient(155deg,#f3e8d9,#e7d8c2);border-color:#bfab90;box-shadow:inset 0 1px 0 #fff8,0 16px 35px -22px #241b1460;padding:17px}
+.controls .field span,.controls .field label,.controls .check,.field span,.field label,.check{color:#46392c;font-weight:650}
+.controls .mini,.controls small,.controls p,.mini,.project small,.header-meta{color:#6b5d50;line-height:1.43}
+.controls .hint,.hint{background:#f9f1e4;color:#594432;border-color:#c5ab8e}
+.subheading{color:#694422;font-weight:750}
+button,.module-nav button,.workflow button,.mobile-nav button{background:linear-gradient(165deg,#fffdf9,#f2e8da);color:#32271e;border:1px solid #cdbba5;box-shadow:inset 0 1px 0 #fff9;border-radius:10px;font-weight:600}
+button:hover,.module-nav button:hover{background:#e8d6bf;border-color:#ae8966}
+button.primary,.primary,.bp-wrap .bp-primary,.fp-root button.fp-primary{background:linear-gradient(140deg,#805431,#694223);color:#fff9ef;border-color:#805431;box-shadow:0 5px 13px #7a4e2e24;font-weight:750}
+button.primary:hover,.primary:hover{background:#5e3b22;color:#fff}
+button.ghost{color:#513d2d;background:#fcf8f2b8;border-color:#bfae98}
+button.active,.selected,.seg .active,.module-nav button.active,.workflow button.active,.drawer-model.active,.furn-model.active{background:#7A4E2E!important;border-color:#7A4E2E!important;color:#fff9ef!important;box-shadow:inset 0 1px 0 #fff2}
+button.active small,button.active b,.drawer-model.active small,.drawer-model.active b,.furn-model.active small,.furn-model.active b{color:#fff9ef!important}
+button:disabled{opacity:.52}
+input,select,textarea,.controls .field input,.controls .field select,.drawer-filters input,.drawer-filters select,.render-quality select,.setup-body input,.setup-body select,.setup-body textarea{background:#fffaf4;color:#2c241d;border:1px solid #c7b49c;border-radius:8px;accent-color:#7a4e2e}
+select option{background:#FCF9F3;color:#2c241d}
+:focus-visible{outline:2px solid #9a6a3c;outline-offset:3px}
+.project,.workflow>button,.preset-info,.controls .product,.furniture-card,.selected-product,.speaker-picture-card,.color-preview,.priority-panel,.rec-panel,.rec-stat,.rec-action,.studio-accessory,.upgrade-card,.upgrade-trial,.upgrade-bands div,.upgrade-extras,.catalog-entry,.catalogue-product,.mode-card,.mode-detail,.compare-tile,.compare-remaining{background:#fff9f0!important;border-color:#c9b79c!important;color:#33281f}
+.catalog-entry{background:linear-gradient(145deg,#fffaf4,#eadcc8)!important}
+.catalog-entry b,.selected-product b,.speaker-picture-card b,.furniture-card b,.catalogue-product b,.rec-head strong,.rec-stat>b,.mode-card .mode-frequency,.mode-detail strong,.compare-remaining b,.upgrade-head h3,.upgrade-price,.upgrade-bands b,.upgrade-bands span,.upgrade-extras>div,.selected-product .count output,.cost,.line-cost{color:#704726!important}
+.catalog-entry small,.catalogue-product .product-ident small,.selected-product small,.speaker-picture-card small,.furniture-card small,.mode-kind,.mode-card>small,.mode-detail p,.rec-stat span,.rec-head small,.rec-panel p,.rec-action p,.upgrade-card small,.upgrade-card p,.upgrade-extras>div span,.compare-remaining,.compare-method,.tariff-ref{color:#635548!important}
+.catalog-entry i,.speaker-source-link,.tariff-ref a,.compare-method a,.upgrade-card summary,.upgrade-extras summary,.upgrade-kicker,.rec-panel details summary{color:#784b2c!important}
+.catalog-entry-picture,.upgrade-icon,.catalogue-product .product-thumb{background:#eadcc7;color:#33281f;border:1px solid #ceb89d}
+.catalog-drawer,.furn-picker,.setup-dialog,.consultation-dialog,dialog{background:linear-gradient(145deg,#fffaf3,#ebdfcf);border-color:#bba387;color:#30251d;box-shadow:0 24px 80px #39291f55;backdrop-filter:none}
+.catalog-drawer::backdrop,dialog::backdrop{background:#241b1477}
+.drawer-header h2,.drawer-filters label,.drawer-filters p,.speaker-expand,.furn-picker-options label,.setup-desc,.setup-body label,.consult-shell>p,.consult-privacy,.consult-manual,.consult-check,.consult-summary small{color:#5d4b3b!important}
+.drawer-model,.furn-model{background:#fffcf6;border-color:#c9b79c;color:#33281f}
+.drawer-model b,.furn-model b,.consult-summary b{color:#372a1f}.drawer-model small,.furn-model small{color:#675749}
+.catalog-drawer .drawer-header button{background:#f0e2d0}
+.consult-summary>div,.consult-status,.consult-manual{background:#fff9f0;border-color:#cab89e;color:#503b2b}
+.consult-status[data-kind=success]{color:#315d3b;background:#e6efe2}.consult-status[data-kind=error]{color:#852e28;background:#f8e5de}
+.consult-files a,.consult-files button,.consult-contact{color:#6b4225;background:#fff9f0;border-color:#c6a98a}.consult-contact{color:#fff9ef;background:#7a4e2e}
+.contact-cta,.notice-contact{color:#694422}.contact-cta{background:#f7ecdb;border:1px solid #b89a79}
+.quick-treatment,.placement-tray,.viewport-head{background:#f2e7d8;color:#35291f;border-color:#d4c3ac}
+.quick-treatment small,.placement-top strong,#placementCount,.render-quality{color:#635342}
+.viewport{background:#fcf9f3;border-color:#c4b29b}
+.metrics .metric{background:#fffaf4;border-color:#d3c3ad}.metric small{color:#695a4b}.metric strong{color:#32271e}.metric em{color:#7a4e2e}
+.analysis{background:#fcf9f3}.chart-toolbar .key{color:#4d4034}.plot-wrap{background:#29272b;border-radius:10px;padding:8px 4px;box-shadow:inset 0 1px 5px #0004}
+#chartHint{color:#fffaf3}.key i{background:#5b9e8e}.key span{background:#ad7950}
+.diag{background:#f5eadd;border-color:#d6c1a8;color:#504237}.diag b{color:#30251c}.warn{border-color:#ad7448!important}.warn b{color:#8f421b}
+.visual-notice,.engineering-notice,.boot-notice{background:#f1e2cf;color:#504135;border-color:#c9b294}
+.visual-notice-btn{background:#fffaf4;border-color:#c9b79c;color:#684626}
+.mode-chip,.mode-clear{background:#f8efe2;color:#583b24;border-color:#c4af97}
+.mobile-nav{background:#fcf9f3f8;border-color:#c9b79c;box-shadow:0 -4px 18px #241b1422}
+footer{color:#6d5f51}
+#toast{background:#e8f0df;color:#345331}
+/* Render canvas keeps its native palette; matching warm light UI chrome outside. */
+#stage{color:#f7f2ea}
+#stage .room-caption,#stage .scene-legend,#stage .scene-badge,#stage .map-probe,#stage .treatment-selection,#stage .speaker-stage-selection{color:#f7f2ea}
+#stage .scene-tools button,#stage .rotate-tools button,#stage .stage-undo button,#stage .treatment-selection button{background:#302820;color:#fff8ee;border-color:#9c8060}
+#stage .direct-editor{background:linear-gradient(145deg,#fffaf3f9,#eadbc7f7)!important;color:#30251d;border-color:#bfab90;box-shadow:0 10px 24px #241b1450}
+#stage .direct-editor header,#stage .direct-editor label,#stage .direct-editor p,#stage .direct-editor small{color:#554333}
+#stage .direct-editor input[type=number],#stage .direct-editor input[type=color]{background:#fffaf4;color:#2c241d;border-color:#c9b79c}
+#stage .direct-editor #directStatus{color:#315d3b}
+#stage .direct-editor #directStatus.warn{color:#932f26}
+#stage .direct-editor button{background:#fff8ed;color:#513827;border-color:#bd9d7c}
+#stage .direct-editor button.active{background:#7a4e2e!important;color:#fff9ef!important}
+.fp-root,.ap-root,.sp-wrap,.bp-wrap,.dp-card{background:#fcf9f3;color:#33281f;border-color:#d2c3ad}
+.fp-root p,.fp-root small,.fp-root label,.ap-root p,.ap-root small,.ap-root .ap-legend,.ap-root .ap-actions label,.ap-root .ap-guide ol,.ap-root .ap-guide ul,.sp-wrap p,.sp-wrap small,.sp-field,.sp-muted,.sp-plan-hint,.sp-position,.bp-wrap small{color:#655548}
+.fp-root input,.fp-root select,.ap-root input:not([type=checkbox]):not([type=file]),.sp-wrap input,.sp-wrap select,.bp-wrap input:not([type=checkbox]){background:#fffaf4;color:#2c241d;border-color:#c7b49c}
+.fp-root button,.ap-root button,.ap-root .ap-upload,.sp-button,.bp-wrap button{color:#5b3e28;background:#fff8ec;border-color:#c9b79c}
+.ap-root .ap-active,.fp-root button.fp-primary,.bp-wrap .bp-primary{background:#7a4e2e;color:#fff9ef;border-color:#7a4e2e}
+.fp-root .fp-context,.fp-root .fp-card,.fp-root .fp-panel,.ap-root .ap-card,.ap-guide,.ap-root .ap-note,.ap-confirm,.ap-diagnosis,.ap-metrics>div,.ap-feature,.sp-detail,.sp-metrics span,.bp-priced-alternative{background:#f5ebde;color:#3b2e23;border-color:#d0bfa6}
+.fp-context h4,.ap-guide summary,.ap-metrics b,.sp-wrap h2,.sp-wrap h3,.sp-metrics b,.sp-wrap th,.bp-priced-alternative b,.bp-money{color:#57391f}
+.ap-root .ap-table th,.sp-wrap th small{color:#695848}
+.ap-root a,.bp-wrap a,.sp-plan-hint b{color:#7a4e2e}
+.ap-warning,.bp-warning{background:#f6e5d1;color:#78431f}
+.sp-ok{color:#2e694e}.sp-warn{color:#8c4a26}
+.sp-wrap tr:nth-child(even){background:#f0e5d6}
+.ap-feature-top b{color:#974f28}.ap-dip .ap-feature-top b{color:#236681}
+.ap-rank{background:#d8c3a8;color:#4b3320}
+.fp-root svg,.sp-plan,.sp-graph,.ap-root canvas,.dp-preview{color:#f7f2ea}
+@media(max-width:700px){body>header{padding:10px 12px}.brand strong{font-size:18px}.intro h1{font-size:35px}.section-top h2{font-size:25px}.controls{padding:14px}.module-nav button{font-size:13px}}
+.mode-card.active .mode-frequency,.mode-card.active .mode-kind,.mode-card.active>small,.mode-card.active b{color:#fff9ef!important}
+.speaker-picture-card.active span,.speaker-picture-card.active b,.speaker-picture-card.active small{color:#fff9ef!important}
+.setup-body .setup-actions button.primary,.consult-shell .primary{color:#fff9ef;background:#7a4e2e}
+/* Final visual-QA corrections: keep every selected label and price legible. */
+body>header:not(.furniture-card header){background:#FCF9F3f5;border-bottom-color:#d5c6b0;box-shadow:0 6px 26px -18px #241b1470}
+body>header .brand strong{color:#2c241d}
+.engineering-notice>strong,.visual-notice>strong{color:#704726!important}
+.workflow>button.selected{background:#7a4e2e!important;color:#fff9ef!important;border-color:#7a4e2e!important}
+.workflow>button.selected b,.workflow>button.selected span{color:#fff9ef!important}
+.line-cost{background:#f0e2d0!important;border:1px solid #ceb89d;color:#704726!important}
+.line-cost small,.line-cost b{color:#5d4229!important}
+.viewport-head .seg,.chart-toolbar .seg,.analysis .seg{background:#e8d9c5;border-color:#c3ad90}
+.viewport-head .seg button:not(.active),.analysis .seg button:not(.active){color:#5a432e;background:transparent}
+#consultationDialog .consult-head small,#consultationDialog [data-fallback],#consultationDialog .consult-privacy{color:#6b5140}
+#consultationDialog textarea{background:#fffaf4;color:#2c241d;border-color:#c7b49c}
+#consultationDialog textarea::placeholder{color:#827264}
+#consultationDialog .consult-contact,#consultationDialog [data-stage]:not(:disabled){background:#7a4e2e;color:#fff9ef}
+#consultationDialog .consult-head h2{font-size:clamp(23px,3vw,30px)}
+/* A swatch is the actual fabric colour, not an ordinary cream action button. */
+#stage .direct-editor header{background:#e8d8c3!important;color:#39291e!important;border-radius:8px;padding:5px 8px}
+#stage .direct-editor header strong{color:#39291e!important}
+#stage .direct-editor .direct-swatches button{background:var(--swatch)!important;color:transparent;border:1px solid #927759!important}
+#stage .direct-editor .direct-swatches button:focus-visible{outline:2px solid #43301f;outline-offset:2px}
+/* The planning shortcut opens this screen; keep it in the same readable brand theme. */
+.fp-root .fp-head{position:static;inset:auto;z-index:auto;background:transparent;box-shadow:none;padding:0;border:0;backdrop-filter:none}
+.fp-root .fp-sidebar,.fp-root details,.fp-root .fp-editor{background:#f0e2d0;border-color:#c8b296;color:#3b2b1f;box-shadow:none}
+.fp-root .fp-editor,.fp-root .fp-sidebar details{background:#fffaf2}
+.fp-root .fp-sidebar h3,.fp-root .fp-editor h4,.fp-root summary,.fp-root .fp-field>span,.fp-root .fp-table th,.fp-root .fp-status{color:#493728}
+.fp-root .fp-head p,.fp-root .fp-hint,.fp-root .fp-toolhelp,.fp-root .fp-itemlist small{color:#605045}
+.fp-root .fp-notice,.fp-root .fp-toolhelp{background:#f5eadd;color:#5a402a;border-color:#cdb59a}
+.fp-root .fp-table th,.fp-root .fp-table td{border-bottom-color:#cfbea6}
+.fp-root .fp-itemlist button{background:#fffaf3;border-color:#c8b296;color:#493728}
+.fp-root button[data-fp-action=svg],.fp-root button[data-fp-action=csv]{background:#e8d5ba;color:#52351e;border-color:#c1a17f}
+.fp-root .fp-error{background:#f5dfd9;color:#7b211d;border-color:#d2998d}

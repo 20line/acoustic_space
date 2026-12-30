@@ -1,0 +1,86 @@
+/*
+ * Frequency-band topology, checked against official manufacturer
+ * specifications, 2026-12-29. A 2.5-way loudspeaker is not treated as 3-way.
+ * Crossover ways do not follow from the number of visible cones.
+ * Entries without an authoritative specification stay unknown.
+ */
+const data=new Map();
+const add=(ways,source,ids,extra={})=>ids.split(/\s+/).filter(Boolean).forEach(id=>data.set(id,Object.freeze({ways,waysSource:source,...extra})));
+add(2,'https://www.genelec.com/en/active-2-way-studio-monitors','genelec-8010a genelec-8020d genelec-8030c genelec-8040b genelec-8050b');
+add(2,'https://www.genelec.com/smart-active-2-way-studio-monitors','genelec-8330a genelec-8340a genelec-8350a');
+add(2,'https://usa.yamaha.com/business/audio/products/speakers/hs_3_4_inches/specs.html','yamaha-hs3 yamaha-hs4');
+add(2,'https://usa.yamaha.com/audio/music-audio-production/products/studio-monitors/hs-series/specs.html','yamaha-hs5 yamaha-hs7 yamaha-hs8');
+add(2,'https://www.adam-audio.com/en/t-series/','adam-t5v adam-t7v adam-t8v',{tweeterShape:'ribbon'});
+add(2,'https://www.adam-audio.com/en/news/industry/introducing-the-new-a-series-range-of-studio-monitors/','adam-a4v adam-a7v',{tweeterShape:'ribbon'});
+add(2,'https://support.adam-audio.com/hc/en-gb/articles/8928821301266-Is-the-A44H-a-real-3-way','adam-a44h',{tweeterShape:'ribbon',horizontal:true});
+add(3,'https://www.adam-audio.com/en/a-series/a77h/','adam-a77h',{tweeterShape:'ribbon',horizontal:true});
+add(3,'https://www.adam-audio.com/en/a-series/a8h/','adam-a8h',{tweeterShape:'ribbon',horizontal:true});
+add(2,'https://www.krkmusic.com/collections/rokit-series-generation-five-powered-studio-monitors','krk-rokit5-g5 krk-rokit7-g5 krk-rokit8-g5');
+add(2,'https://jblpro.com/en-US/product_families/3-series-mkii-products.html','jbl-305p-mkii jbl-306p-mkii jbl-308p-mkii');
+add(2,'https://www.kaliaudio.com/product-line-up','kali-lp6-v2 kali-lp8-v2');
+add(3,'https://www.kaliaudio.com/product-line-up','kali-in5 kali-in8-v2',{coaxial:true});
+add(2,'https://www.focal.com/catalog/pro-audio/monitoring-speakers/alpha-evo','focal-alpha50-evo focal-alpha65-evo focal-alpha80-evo');
+add(2.5,'https://www.focal.com/products/alpha-twin-evo','focal-alpha-twin-evo',{horizontal:true});
+add(2,'https://www.focal.com/products/shape-40','focal-shape40');
+add(2,'https://www.focal.com/products/shape-50','focal-shape50');
+add(2,'https://www.focal.com/products/shape-65','focal-shape65');
+add(2.5,'https://www.focal.com/products/shape-twin','focal-shape-twin');
+add(2,'https://dynaudio.com/professional-audio/lyd','dynaudio-lyd5 dynaudio-lyd7 dynaudio-lyd8');
+add(2,'https://dynaudio.com/professional-audio/classic-bm-range/bm5-mkiii','dynaudio-bm5-mkiii');
+add(2,'https://www.neumann.com/en-us/products/monitors/kh-80-dsp-a-g?variant=506834','neumann-kh80-dsp');
+add(2,'https://www.neumann.com/en/products/monitors/kh-120-ii/','neumann-kh120-ii');
+add(2,'https://www.neumann.com/en-us/products/monitors/kh-150?variant=509129','neumann-kh150');
+add(3,'https://newsroom.neumann.com/neumann-expands-its-3-way-monitoring-portfolio-with-the-kh-310-ii-and-kh-350-mu2hiq','neumann-kh310-ii',{horizontal:true});
+add(3,'https://www.neumann.com/en-us/products/monitors/kh-420?variant=505988','neumann-kh420');
+add(2,'https://www.presonus.com/products/eris-studio-5-single','presonus-eris-studio5');
+add(2,'https://www.presonus.com/products/eris-studio-8-single','presonus-eris-studio8');
+add(2,'https://assets.kef.com/product-support/q-series-meta/Q_Meta_User_Manual_20240828171522.pdf#page=21','kef-q1-meta kef-q3-meta',{coaxial:true});
+add(2,'https://uk.kef.com/products/ls50-meta','kef-ls50-meta',{coaxial:true});
+add(3,'https://assets.kef.com/product-support/q-series-meta/Q_Brochure_Meta_Content_EN_AW_202409_v6_20241004173319.pdf#page=14','kef-q-concerto-meta kef-q7-meta kef-q11-meta',{coaxial:true});
+add(3,'https://assets.kef.com/product-support/r-meta-series/R_Meta_Manual_EN_V06.pdf#page=9','kef-r3-meta kef-r5-meta kef-r7-meta kef-r11-meta',{coaxial:true});
+add(2,'https://www.bowerswilkins.com/en-us/product/loudspeakers/607-s3/300661.html','bw-607-s3');
+add(2,'https://www.bowerswilkins.com/product/loudspeakers/606-s3/300660.html','bw-606-s3');
+add(2,'https://www.bowerswilkins.com/en/product/loudspeakers/707-s3/FP43109P.html','bw-707-s3');
+add(2,'https://www.bowerswilkins.com/product/loudspeakers/706-s3/300524-03-00-005.html','bw-706-s3');
+add(2,'https://www.bowerswilkins.com/en-us/product/loudspeakers/705-s3/300522.html','bw-705-s3');
+add(3,'https://www.bowerswilkins.com/en-us/product/loudspeakers/603-s3/300659.html/','bw-603-s3');
+add(3,'https://www.bowerswilkins.com/en-us/product/loudspeakers/704-s3/300521.html/','bw-704-s3');
+add(3,'https://www.bowerswilkins.com/en-us/product/loudspeakers/703-s3/300520.html','bw-703-s3');
+add(3,'https://www.bowerswilkins.com/product/loudspeakers/702-s3/300518.html','bw-702-s3');
+add(2,'https://www.dali-speakers.com/media/5320/oberon-manual.pdf#page=34','dali-oberon1 dali-oberon5 dali-oberon7');
+add(2,'https://www.dali-speakers.com/en/products/discontinued/oberon/oberon-3/','dali-oberon3');
+add(3,'https://dali-speakers.com/en-us/products/discontinued/oberon/oberon-9/','dali-oberon9');
+add(2,'https://www.dali-speakers.com/media/4293/spektor-manual.pdf','dali-spektor1 dali-spektor2 dali-spektor6');
+add(2,'https://www.monitoraudio.com/en/eu/product-ranges/bronze-series-7g/bronze-50-7g/','ma-bronze50-7g');
+add(2.5,'https://www.monitoraudio.com/en/eu/product-ranges/bronze-series-7g/bronze-300-7g/','ma-bronze300-7g');
+add(2,'https://www.polkaudio.com/en-us/product/home-speakers/satellite-surround/signature-elite-es10/300362.html','polk-es10');
+add(2,'https://www.polkaudio.com/en/product/home-speakers/bookshelf/signature-elite-es15/300363.html','polk-es15');
+add(2,'https://www.polkaudio.com/en-us/product/home-speakers/bookshelf/signature-elite-es20/300364.html','polk-es20');
+add(2.5,'https://www.polkaudio.com/en/product/home-speakers/floor-standing/signature-elite-es50/300367.html','polk-es50');
+add(2.5,'https://www.polkaudio.com/en/product/home-speakers/floor-standing/signature-elite-es55/300368.html','polk-es55');
+add(2.5,'https://www.polkaudio.com/en/product/home-speakers/floor-standing/signature-elite-es60/300369.html','polk-es60');
+add(2,'https://www.qacoustics.com/products/3010c-bookshelf-speaker','qa-3010c');
+add(2,'https://www.go.elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3','elac-db53 elac-db63');
+add(3,'https://www.go.elac.com/download/debut-3-0/debut-3-0-sales-sheet_2.0.0.pdf#page=3','elac-df53 elac-df63',{midCount:2,midSameSize:true});
+add(2,'https://www.wharfedale.co.uk/products/diamond-12-0','wharfedale-diamond120');
+add(2,'https://www.wharfedale.co.uk/collections/discontinued/products/diamond-12-1','wharfedale-diamond121');
+add(2,'https://www.wharfedale.co.uk/products/diamond-12-2','wharfedale-diamond122');
+add(2.5,'https://www.wharfedale.co.uk/products/diamond-12-3','wharfedale-diamond123');
+add(2.5,'https://www.wharfedale.co.uk/products/diamond-12-4','wharfedale-diamond124');
+add(2,'https://assets.klipsch.com/product-specsheets/RP-500M-II_Spec-Sheet_v02_2022-05-18-131859_rlqj.pdf#page=1','klipsch-rp500m-ii',{tweeterShape:'horn'});
+add(2,'https://assets.klipsch.com/product-specsheets/RP-600M-II_Spec-Sheet_v02.pdf#page=1','klipsch-rp600m-ii',{tweeterShape:'horn'});
+add(2,'https://assets.klipsch.com/product-specsheets/RP-5000F-II_Spec-Sheet_v02.pdf#page=1','klipsch-rp5000f-ii',{tweeterShape:'horn'});
+add(2,'https://assets.klipsch.com/product-specsheets/RP-6000F-II_Spec-Sheet_v02.pdf#page=1','klipsch-rp6000f-ii',{tweeterShape:'horn'});
+add(2,'https://assets.klipsch.com/product-specsheets/RP-8000F-II_Spec-Sheet_v02.pdf#page=1','klipsch-rp8000f-ii',{tweeterShape:'horn'});
+add(2,'https://mackie.com/img/file_resources/MR_Studio_Monitors_OM.pdf#page=12','mackie-mr524 mackie-mr624 mackie-mr824');
+add(2,'https://www.focal.com/products/solo-6','focal-solo6');
+add(3,'https://www.focal.com/products/trio6','focal-trio6');
+add(2,'https://pmc-speakers.com/studio/pmc-6/','pmc6');
+add(3,'https://pmc-speakers.com/wp-content/uploads/2026/07/Studio-Range-Quick-Start-Guide_5.pdf#page=8','pmc6-2',{horizontal:true});
+add(2,'https://www.focal.com/products/theva-n1','focal-theva-n1');
+add(3,'https://www.focal.com/products/theva-n3','focal-theva-n3',{midSameSize:true});
+add(2,'https://pmc-speakers.com/news/pmc-introduces-prodigy1-and-5/','pmc-prodigy1 pmc-prodigy5');
+add(3,'https://dutchdutch.com/pages/8c','dutch-dutch-8c',{rearWooferCount:2});
+add(2,'https://www.wilsonaudio.com/products/tunetot/tunetot/specs','wilson-tunetot');
+add(3,'https://www.wilsonaudio.com/pdf/press-releases/sabrinax-press-release.pdf#page=6','wilson-sabrinax');
+export function speakerWaysData(id){return data.get(id)||null;}

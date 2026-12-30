@@ -1,0 +1,57 @@
+[
+  {
+    "name": "veneer",
+    "asset": "walnut_veneer_02",
+    "source": "https://polyhaven.com/a/walnut_veneer_02",
+    "license": "CC0",
+    "files": {
+      "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/walnut_veneer_02/walnut_veneer_02_diff_1k.jpg",
+      "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/walnut_veneer_02/walnut_veneer_02_nor_gl_1k.jpg",
+      "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/walnut_veneer_02/walnut_veneer_02_rough_1k.jpg"
+    }
+  },
+  {
+    "name": "leather",
+    "asset": "fabric_leather_01",
+    "source": "https://polyhaven.com/a/fabric_leather_01",
+    "license": "CC0",
+    "files": {
+      "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_leather_01/fabric_leather_01_diff_1k.jpg",
+      "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_leather_01/fabric_leather_01_nor_gl_1k.jpg",
+      "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_leather_01/fabric_leather_01_rough_1k.jpg"
+    }
+  },
+  {
+    "name": "cloth",
+    "asset": "rough_linen",
+    "source": "https://polyhaven.com/a/rough_linen",
+    "license": "CC0",
+    "files": {
+      "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg",
+      "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_nor_gl_1k.jpg",
+      "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_rough_1k.jpg"
+    }
+  },
+  {
+    "name": "floor",
+    "asset": "wood_floor",
+    "source": "https://polyhaven.com/a/wood_floor",
+    "license": "CC0",
+    "files": {
+      "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg",
+      "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_nor_gl_1k.jpg",
+      "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_rough_1k.jpg"
+    }
+  },
+  {
+    "name": "plaster",
+    "asset": "beige_wall_001",
+    "source": "https://polyhaven.com/a/beige_wall_001",
+    "license": "CC0",
+    "files": {
+      "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_diff_1k.jpg",
+      "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_nor_gl_1k.jpg",
+      "rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_001/beige_wall_001_rough_1k.jpg"
+    }
+  }
+]
