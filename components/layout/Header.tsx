@@ -113,12 +113,13 @@ export function Header({ transparent = false }: HeaderProps) {
           <div className="relative text-center pb-3 pt-6">
             <Link
               href="/"
-              className="inline-block text-[clamp(28px,4.4vw,46px)] font-semibold tracking-[0.34em] text-white"
+              aria-label="На главную"
+              className="inline-block rounded-sm text-[clamp(28px,4.4vw,46px)] font-semibold tracking-[0.34em] text-white transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
               style={{ fontFamily: 'var(--font-cormorant)' }}
             >
               ACOUSTIC SPACE
+              <span className="as-studio-signature block">Студия Георгия Шхунянца</span>
             </Link>
-            <div className="as-studio-signature">Студия Георгия Шхунянца</div>
           </div>
           <nav
             className="border-t border-b"
@@ -166,7 +167,8 @@ export function Header({ transparent = false }: HeaderProps) {
         <div className="wrap as-mini-header flex h-[66px] items-center justify-between gap-3">
           <Link
             href="/"
-            className="flex-shrink-0 flex items-center gap-2.5"
+            aria-label="На главную"
+            className="flex-shrink-0 flex items-center gap-2.5 rounded-sm transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             <span
               className="hidden sm:inline-flex items-center justify-center rounded-sm border px-1.5 py-[3px] text-[8px] font-semibold tracking-[0.18em] uppercase leading-none"
