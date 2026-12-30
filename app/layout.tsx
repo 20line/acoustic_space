@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Suspense } from 'react'
-import { cormorant, manrope, montserrat } from '@/lib/fonts'
+import '@/styles/fonts-local.css'
 import { buildMetadata, defaultStructuredData } from '@/lib/metadata'
 import { CartProvider } from '@/context/CartContext'
 import { CartDrawer } from '@/components/cart/CartDrawer'
@@ -35,7 +35,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="ru"
-      className={`${cormorant.variable} ${manrope.variable} ${montserrat.variable}`}
       suppressHydrationWarning
     >
       <head>
