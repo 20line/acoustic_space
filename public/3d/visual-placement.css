@@ -1,0 +1,7 @@
+.stage-visual-button{display:block;width:100%;margin:4px 0 7px!important;white-space:normal!important}
+.visual-placement-hint{position:absolute;z-index:24;left:12px;bottom:40px;display:flex;align-items:center;gap:8px;max-width:calc(100% - 150px);border:1px solid #7e9f8b;border-radius:9px;padding:8px 10px;background:#eff8ed;color:#274d36;box-shadow:0 6px 20px #0002;font-size:12px;pointer-events:none}
+.visual-placement-hint[hidden]{display:none!important}.visual-placement-hint button{pointer-events:auto;font-size:11px;white-space:nowrap;min-width:55px}.invalid-placement{background:#fff1e0!important;color:#75351f!important;border-color:#c98067!important}
+@media(max-width:700px){.visual-placement-hint{left:6px;bottom:43px;max-width:calc(100% - 12px);padding:6px 8px;font-size:11px}}
+.furniture-pending-hint:not(#stagePlacementHint){left:12px!important;right:auto!important;bottom:40px!important;transform:none!important;max-width:calc(100% - 150px);pointer-events:none}
+.furniture-pending-hint:not(#stagePlacementHint) button{pointer-events:auto}
+@media(max-width:700px){.furniture-pending-hint:not(#stagePlacementHint){left:6px!important;max-width:calc(100% - 12px);bottom:43px!important}}
