@@ -60,7 +60,7 @@ interface CartContextValue {
     unitPrice: number
     quantity?: number
     config?: CartItemConfig
-  }) => Promise<void>
+  }) => Promise<boolean>
   updateItem: (itemId: string, quantity: number) => Promise<void>
   removeItem: (itemId: string) => Promise<void>
   clearCart: () => void
@@ -143,8 +143,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         const data = await res.json()
         dispatch({ type: 'FETCH_OK', payload: data })
         dispatch({ type: 'DRAWER_OPEN' })
+        return true
       } catch (e) {
         dispatch({ type: 'FETCH_ERR', payload: (e as Error).message })
+        return false
       }
     },
     [headers],

@@ -491,3 +491,5 @@ syncHeaderHeight();if(typeof ResizeObserver!=='undefined')new ResizeObserver(syn
 document.documentElement.dataset.appReady='true';
 $('bootNotice').hidden=true;installGuidedHelp({getModule:()=>activeModule,switchModule,setStep,onReset:restartProject,onSetup:()=>openSetup(false),onExport:exportJson,fresh:freshVisit});
 if(!rendererFailed){loadMaterials().then(()=>{if(rendererFailed)return;viewer.previousSceneKey=null;if(activeModule==='lab')renderViewer(false);}).catch(e=>console.warn('Фактуры недоступны; используются обычные материалы.',e));}
+
+$('siteCatalogLink')?.addEventListener('click',()=>{if(window.parent!==window)window.parent.postMessage({type:'acoustic-space:catalog'},location.origin);else location.href='/3d#lab-products';});

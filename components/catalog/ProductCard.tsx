@@ -31,10 +31,10 @@ export function ProductCard({
     e.preventDefault()
     e.stopPropagation()
     setLoading(true)
-    await addItem({ productId: id, productName: name, unitPrice: price * 100, quantity: 1 })
+    const ok=await addItem({ productId: id, productName: name, unitPrice: price * 100, quantity: 1 })
     setLoading(false)
-    setAdded(true)
-    setTimeout(() => setAdded(false), 2000)
+    setAdded(ok)
+    if(ok)setTimeout(() => setAdded(false), 2000)
   }, [addItem, id, name, price])
 
   const titleSize = size === 'small' ? 'text-[20px]' : 'text-[24px]'

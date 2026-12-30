@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import * as M from '../public/3d/release-35/model.js';
@@ -17,3 +18,14 @@ test('three-leaf screen is 28,000, other unpublished options not fabricated',()=
 test('kit and service included as whole units and do not simulate treatment',()=>{let s=empty(),b=normalizeBudgetPro(s);b.customQty['custom-site-komplekt-mini-studiya']=1;b.customQty['custom-site-studiya-pod-klyuch']=1;s=M.normalize({...s,budgetPro:b});assert.equal(getBudgetQuote(s).knownTotal,382000);assert.equal(M.acousticLayout(s).placed.length,0);assert.equal(collectReportData(s).knownTotal,382000);});
 test('legacy project geometry preserved while published rates migrated',()=>{const prev=M.normalize({...M.initial(),avitoPricesVersion:2,prices:{trap:6900,side:3333},dimensions:{trap:{w:.5,h:.93,d:.5}}});const n=withAvitoPrices(prev);assert.equal(n.prices.trap,12600);assert.equal(n.prices.side,11900);assert.equal(M.dim(n,'trap').h,.93);assert.equal(M.dim(n,'side').d,.10);});
 test('expert blank and edited tariffs survive a same-revision export/import',async()=>{globalThis.location={origin:'https://example.test'};const {makeConsultation,consultationJSON}=await import('../public/3d/release-35/lead-handoff.js');let s=one(empty(),'siteQrd');s=M.normalize({...s,...setBudgetUnitPrice(s,'siteQrd',0)});const f=JSON.parse(consultationJSON(makeConsultation(s)));const n=withAvitoPrices(M.normalize(f.room));assert.equal(getBudgetQuote(n).total,null);assert.equal(n.siteCatalogRevision,siteCatalogRevision);});
+test('the 3D page retains the full-height workspace and renders the live catalog after it',()=>{
+ const page=fs.readFileSync(new URL('../app/3d/page.tsx',import.meta.url),'utf8');
+ const catalog=fs.readFileSync(new URL('../app/3d/LabCatalog.tsx',import.meta.url),'utf8');
+ const shell=fs.readFileSync(new URL('../app/3d/AcousticLabClient.tsx',import.meta.url),'utf8');
+ assert.match(page,/<AcousticLabClient \/><LabCatalog \/>/);
+ assert.match(catalog,/from '@\/data\/products'/);
+ assert.match(catalog,/p\.price\.toLocaleString/);
+ assert.match(catalog,/id="lab-products"/);
+ assert.match(shell,/href="#lab-products"/);
+ assert.match(shell,/e\.origin !== window\.location\.origin \|\| e\.source !== iframe\.current\?\.contentWindow/);
+});

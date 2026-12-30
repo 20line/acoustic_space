@@ -1,4 +1,4 @@
-import {LANGS,createTranslator} from './locale-core-v35.mjs?rev=2';
+import {LANGS,createTranslator} from './locale-core-v35.mjs?rev=3';
 const KEY='acoustic-space-language-v1';
 const ATTR=['title','aria-label','placeholder','alt'];
 const SKIP='script,style,noscript,textarea,[contenteditable=true],[data-l10n-ignore],pre,code';
@@ -62,7 +62,7 @@ async function setLanguage(next,{persist=true,url=true}={}){
  if(next!=='ru'){
   try{
    if(!dictionary.has(next)){
-    const r=await fetch('/i18n/'+next+'-v35.json?rev=2',{cache:'force-cache'});
+    const r=await fetch('/i18n/'+next+'-v35.json?rev=3',{cache:'force-cache'});
     if(!r.ok)throw Error('Missing language dictionary');
     dictionary.set(next,createTranslator(await r.json()));
    } t=dictionary.get(next);

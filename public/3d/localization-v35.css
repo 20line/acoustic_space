@@ -9,3 +9,5 @@ html[lang=en] .viewport .stage-trash-slot:has(.treatment-trash[hidden])::before{
 html[lang=zh-CN] .viewport .stage-trash-slot:has(.treatment-trash[hidden])::before{content:'删除区'}
 html[lang=it] .viewport .stage-trash-slot:has(.treatment-trash[hidden])::before{content:'Cestino'}
 html[lang=de] .viewport .stage-trash-slot:has(.treatment-trash[hidden])::before{content:'Papierkorb'}
+
+#siteCatalogLink{font-size:12px;min-height:34px;padding:6px 12px;white-space:normal}@media(max-width:700px){#siteCatalogLink{margin:8px;max-width:calc(100% - 16px)}}

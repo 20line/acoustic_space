@@ -92,14 +92,14 @@ export default function ProductInteractive({ product, cat, related }: Props) {
   const gallery = [product.thumbnail, ...product.images.filter(img => img !== product.thumbnail)]
 
   const handleAddToCart = useCallback(async () => {
-    await addItem({
+    const ok=await addItem({
       productId: product.id,
       productName: product.name,
       unitPrice: product.price * 100,
       quantity: qty,
     })
-    setAdded(true)
-    setTimeout(() => setAdded(false), 2000)
+    setAdded(ok)
+    if(ok)setTimeout(() => setAdded(false), 2000)
   }, [addItem, product, qty])
 
   const matchedScenarios = USAGE_SCENARIOS.filter((s) =>
