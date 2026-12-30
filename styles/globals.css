@@ -335,3 +335,49 @@ html[lang=zh-CN] .display,html[lang=zh-CN] h1,html[lang=zh-CN] h2{font-family:"N
 html:not([lang=ru]) .as-hero-title{font-size:clamp(38px,6.8vw,76px)}html[lang=zh-CN] .as-hero-title{font-size:clamp(38px,6vw,68px)}
 
 .as-legal-note{display:none}html:not([lang=ru]) .as-legal-note{display:block;color:#724828;background:#f1e4d1;border:1px solid #d5bda0;border-radius:8px;padding:12px 14px;margin:12px 0 22px;font-size:14px}
+
+/* Approved homepage typography: the Cormorant Garamond brand wordmark
+   becomes the single type family. The marker keeps every other page,
+   including the embedded 3D laboratory, on its existing type system. */
+body:has(> main.as-home-page),
+body:has(> main.as-home-page) *,
+body:has(> main.as-home-page) *::before,
+body:has(> main.as-home-page) *::after {
+  font-family: var(--font-cormorant), Georgia, serif !important;
+}
+body:has(> main.as-home-page) {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.55;
+}
+body:has(> main.as-home-page) p {
+  font-size: max(17px, 1em);
+  line-height: 1.48;
+}
+.as-home-page .display { font-weight: 600; letter-spacing: -.015em; text-transform: none; }
+.as-home-page .as-hero-title span { font-weight: 600; line-height: 1.18 !important; }
+body:has(> main.as-home-page) .btn { font-size: 17px; font-weight: 600; }
+body:has(> main.as-home-page) .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .18em; }
+body:has(> main.as-home-page) .as-studio-signature { font-size: clamp(15px, 1.55vw, 19px); font-weight: 600; letter-spacing: .045em; }
+body:has(> main.as-home-page) .as-origin-mark,
+body:has(> main.as-home-page) .as-footer-origin { font-size: 13px; letter-spacing: .12em; }
+body:has(> main.as-home-page) header nav button,
+body:has(> main.as-home-page) header nav a,
+body:has(> main.as-home-page) .as-mini-header nav button,
+body:has(> main.as-home-page) .as-mini-header nav a { font-size: 16px !important; font-weight: 600; letter-spacing: .025em; }
+body:has(> main.as-home-page) footer a,
+body:has(> main.as-home-page) footer p,
+body:has(> main.as-home-page) footer li { font-size: 16px !important; }
+body:has(> main.as-home-page) .as-language-select select { font-size: 13px; font-weight: 600; }
+/* Cormorant covers Latin and Cyrillic. Retain the CJK serif fallback. */
+html[lang=zh-CN] body:has(> main.as-home-page),
+html[lang=zh-CN] body:has(> main.as-home-page) * {
+  font-family: var(--font-cormorant), "Noto Serif CJK SC", "Songti SC", "SimSun", serif !important;
+}
+@media (max-width: 600px) {
+  body:has(> main.as-home-page) p { font-size: 17px; }
+  .as-home-page .as-hero-title { font-size: clamp(46px, 12vw, 76px); }
+  body:has(> main.as-home-page) .btn { font-size: 15px; padding: 12px 20px; }
+  body:has(> main.as-home-page) .as-studio-signature { font-size: 15px; }
+  body:has(> main.as-home-page) .as-mini-header>a>span:last-child { font-size: 14px; }
+}

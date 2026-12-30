@@ -45,7 +45,7 @@ export default function HomePage() {
       <LenisProvider />
 
       <Header transparent />
-      <main>
+      <main className="as-home-page">
         <HeroSection />
         <MobileToolsSection />
         <AboutSection />
