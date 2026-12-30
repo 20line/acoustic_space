@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/metadata'
-import { Header } from '@/components/layout/Header'
-import { Footer } from '@/components/layout/Footer'
 import AcousticLabClient from './AcousticLabClient'
 
 export const metadata: Metadata = buildMetadata({
@@ -10,6 +8,8 @@ export const metadata: Metadata = buildMetadata({
   path: '/3d',
 })
 
+// The calculator is a dedicated workspace. The standard marketing header,
+// expanded hero and footer would push the interactive room below the fold.
 export default function AcousticLabPage() {
-  return <><Header /><main className="pt-24"><AcousticLabClient /></main><Footer /></>
+  return <AcousticLabClient />
 }
