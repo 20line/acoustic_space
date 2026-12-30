@@ -1,0 +1,13 @@
+.lab-language{display:inline-flex;align-items:center;gap:3px;border:1px solid #c9b394;color:#694529;background:#fff9ef;padding:4px 6px;border-radius:6px;font-size:12px;min-width:0}.lab-language select{max-width:105px;min-width:0;background:transparent;color:inherit;border:0;font:inherit}.embedded-lab .lab-language{display:none!important}
+html:not([lang=ru]) body>header .actions button,html:not([lang=ru]) .client-files summary{white-space:normal;line-height:1.15}
+html:not([lang=ru]) .control-row button,html:not([lang=ru]) .client-flow span,html:not([lang=ru]) .quick-treatment-chips button{overflow-wrap:anywhere;white-space:normal}
+html[lang=zh-CN] body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}html[lang=zh-CN] h1,html[lang=zh-CN] h2{font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif!important;letter-spacing:0}
+@media(max-width:700px){.lab-language{max-width:110px}.lab-language select{max-width:90px}.embedded-lab .lab-language{display:none!important}}
+
+@media(max-width:700px){.drawer-drag-handle button[data-drawer-move]{display:none!important}}
+html[lang=en] .viewport .stage-trash-slot:has(.treatment-trash[hidden])::before{content:'Trash'}
+html[lang=zh-CN] .viewport .stage-trash-slot:has(.treatment-trash[hidden])::before{content:'删除区'}
+html[lang=it] .viewport .stage-trash-slot:has(.treatment-trash[hidden])::before{content:'Cestino'}
+html[lang=de] .viewport .stage-trash-slot:has(.treatment-trash[hidden])::before{content:'Papierkorb'}
+
+#siteCatalogLink{font-size:12px;min-height:34px;padding:6px 12px;white-space:normal}@media(max-width:700px){#siteCatalogLink{margin:8px;max-width:calc(100% - 16px)}}

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/metadata'
 import AcousticLabClient from './AcousticLabClient'
+import { LabCatalog } from './LabCatalog'
 
 export const metadata: Metadata = buildMetadata({
   title: '3D-калькулятор акустики — спроектируйте свою комнату',
@@ -9,7 +10,7 @@ export const metadata: Metadata = buildMetadata({
 })
 
 // The calculator is a dedicated workspace. The standard marketing header,
-// expanded hero and footer would push the interactive room below the fold.
+// expanded hero would push the interactive room below the fold. The product catalog follows the full-height workspace.
 export default function AcousticLabPage() {
-  return <AcousticLabClient />
+  return <><AcousticLabClient /><LabCatalog /></>
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { ConsentCheckbox } from '@/components/ui/ConsentCheckbox'
+import { LanguageSelect } from '@/components/layout/LanguageSelect'
 import { Button } from '@/components/ui/Button'
 import styles from './lab-shell.module.css'
 import { LEAD_ACK, LEAD_MESSAGE, readProjectMessage, type StagedAcousticProject } from '@/lib/acoustic-project'
@@ -18,7 +19,9 @@ export default function AcousticLabClient() {
 
   useEffect(() => {
     const receive = (e: MessageEvent) => {
-      if(e.origin !== window.location.origin || e.source !== iframe.current?.contentWindow || e.data?.type !== LEAD_MESSAGE) return
+      if(e.origin !== window.location.origin || e.source !== iframe.current?.contentWindow) return
+      if(e.data?.type==='acoustic-space:catalog'){document.getElementById('lab-products')?.scrollIntoView({behavior:'smooth'});return}
+      if(e.data?.type !== LEAD_MESSAGE) return
       const result = readProjectMessage(e.data)
       const requestId = e.data?.requestId
       if(typeof requestId !== 'string' || requestId.length > 120) return
@@ -72,10 +75,12 @@ export default function AcousticLabClient() {
   }
 
   const field='w-full rounded-xl border border-[var(--line)] bg-white/70 px-4 py-3 text-[15px] outline-none focus:border-accent'
-  return <main className={styles.shell}>
+  return <main id="lab-workspace" className={styles.shell}>
     <nav className={styles.bar} aria-label="Навигация по сайту">
       <a href="/" className={styles.back}>← На сайт</a>
       <h1 className={styles.title}>3D-калькулятор акустики</h1>
+      <LanguageSelect className="as-lab-language" />
+      <a href="#lab-products" className={styles.catalogLink}>Каталог ↓</a>
       {project && !formOpen && <button type="button" className={styles.resume} onClick={()=>setFormOpen(true)}>Продолжить заявку</button>}
     </nav>
     <iframe ref={iframe} src="/3d/index.html" title="Интерактивная акустическая лаборатория" className={styles.frame} />

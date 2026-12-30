@@ -41,7 +41,7 @@ export function HeroSection() {
       </motion.div>
 
       {/* Content */}
-      <div className="relative z-10 w-full pb-[200px] pt-[148px] md:pb-[180px] md:pt-[165px]">
+      <div className="relative z-10 w-full pb-[150px] pt-[190px] md:pb-[150px] md:pt-[195px]">
         <div className="wrap">
           <motion.div
             className="max-w-[660px] text-white pl-0 md:pl-[6%]"
@@ -56,7 +56,7 @@ export function HeroSection() {
             </motion.span>
 
             <motion.h1
-              className="display text-[clamp(46px,8vw,98px)] text-white"
+              className="as-hero-title display text-[clamp(46px,8vw,98px)] text-white"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0, transition: { delay: 0.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] } }}
             >
@@ -88,9 +88,13 @@ export function HeroSection() {
               </Link>
             </motion.div>
 
+            <div className="as-origin-mark mt-8" data-l10n-ignore>
+              <span className="as-origin-line" aria-hidden="true" />
+              <span>Made in Russia</span><span className="as-origin-dot" aria-hidden="true">·</span><span>Moscow</span>
+            </div>
             {/* Scroll indicator */}
             <motion.div
-              className="mt-16 hidden items-center gap-3 md:flex"
+              className="mt-8 hidden items-center gap-3 md:flex"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, transition: { delay: 1.2, duration: 0.6 } }}
             >

@@ -125,3 +125,6 @@ git push
 | `lib/telegram.ts` | текст уведомлений о заказах в бот |
 | `prisma/schema.prisma` | схема базы данных |
 | `styles/globals.css` | глобальные стили и CSS-переменные |
+
+### International interface (v35)
+The Russian source UI remains canonical. The site and embedded 3D laboratory share a local, dependency-free translation layer under `public/i18n`; the selected language (RU, EN, ZH-CN, IT, DE) is stored separately from project data. The `?lang=en` parameter selects a locale on entry. Translations are shipped as static JSON dictionaries; no third-party translation service or transmission of project contents is required. Add new visible UI messages to all four locale dictionaries. Use the same literal text as the Russian source and `¤` placeholders for dynamic values in their source order. The original source is the safe fallback for missing keys. PDF generation uses the original Russian report for now, independent of the UI language; uploaded or database-authored article content has no automatic translation. Run `node --test scripts/test-3d-localization-v35.mjs` to validate catalogs and interpolation.

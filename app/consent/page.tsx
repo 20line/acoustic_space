@@ -41,7 +41,8 @@ export default function ConsentPage() {
             Редакция от 1 сентября 2026 г.
           </p>
 
-          <div className="prose max-w-none space-y-6 text-[14px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+          <p className="as-legal-note">Юридические документы доступны на русском языке.</p>
+          <div data-l10n-ignore lang="ru" className="prose max-w-none space-y-6 text-[14px] leading-relaxed" style={{ color: 'var(--muted)' }}>
             <p>
               Проставляя отметку «Я согласен(на) на обработку персональных данных» и отправляя форму
               на сайте <strong style={{ color: 'var(--ink)' }}>{SITE_NAME}</strong> ({SITE_URL}),

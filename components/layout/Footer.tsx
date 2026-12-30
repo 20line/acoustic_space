@@ -21,6 +21,8 @@ export function Footer() {
             >
               ACOUSTIC SPACE
             </Link>
+            <div className="mt-2 text-sm" style={{color:"var(--muted)"}}>Студия Георгия Шхунянца</div>
+            <div className="as-footer-origin" data-l10n-ignore>Made in Russia · Moscow</div>
             <p className="mt-3 max-w-[250px] text-[13px]" style={{ color: 'var(--muted)' }}>
               Премиальные акустические панели: расчёт, производство и монтаж решений для звука.
             </p>
