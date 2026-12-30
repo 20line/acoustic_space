@@ -113,3 +113,8 @@ body>header .brand strong{color:#2c241d}
 .fp-root .fp-itemlist button{background:#fffaf3;border-color:#c8b296;color:#493728}
 .fp-root button[data-fp-action=svg],.fp-root button[data-fp-action=csv]{background:#e8d5ba;color:#52351e;border-color:#c1a17f}
 .fp-root .fp-error{background:#f5dfd9;color:#7b211d;border-color:#d2998d}
+
+/* Logo returns to the site, including from the embedded calculator. */
+.brand-home{color:inherit;text-decoration:none;cursor:pointer;border-radius:6px;transition:opacity .15s}
+.brand-home:hover{opacity:.76}
+.brand-home:focus-visible{outline:2px solid var(--accent);outline-offset:4px}

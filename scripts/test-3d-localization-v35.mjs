@@ -34,3 +34,13 @@ test('four dictionaries share identical keys and localize dynamic quote rows',()
   }
  }
 });
+test('brand logos link to the home page even inside the embedded calculator',()=>{
+ const html=fs.readFileSync(new URL('../public/3d/index.html',import.meta.url),'utf8');
+ const header=fs.readFileSync(new URL('../components/layout/Header.tsx',import.meta.url),'utf8');
+ assert.match(html,/<a class="brand brand-home" href="\/" target="_top" aria-label="На главную"[^>]*>[^]*?<strong>ACOUSTIC SPACE<\/strong>[^]*?<\/a>/);
+ assert.equal((header.match(/href="\/"\s+aria-label="На главную"/g)||[]).length,2);
+ for(const lang of LANGS.filter(x=>x!=='ru')){
+  const dict=JSON.parse(fs.readFileSync(new URL('../public/i18n/'+lang+'-v35.json',import.meta.url)));
+  assert.ok(dict['На главную']);
+ }
+});
