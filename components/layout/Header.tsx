@@ -160,7 +160,7 @@ export function Header({ transparent = false }: HeaderProps) {
           borderColor: 'var(--line)',
         }}
         initial={{ y: -100 }}
-        animate={{ y: scrolled ? 0 : -100 }}
+        animate={{ y: !transparent || scrolled ? 0 : -100 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="wrap as-mini-header flex h-[66px] items-center justify-between gap-3">
