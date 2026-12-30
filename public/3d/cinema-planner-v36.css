@@ -1,0 +1,28 @@
+/* Cinema workflow remains compact and touch-friendly in the room sidebar. */
+.cinema-planner { border:1px solid #d5c9b9; border-radius:14px; padding:13px; margin:10px 0; background:linear-gradient(145deg,#fffdfa,#eee5d9); color:#342b25; }
+.cinema-planner h3 { font-family:inherit; font-size:17px; line-height:1.2; margin:.25rem 0 .45rem; color:#342b25; }
+.cp-kicker { font-size:10px; font-weight:700; letter-spacing:.12em; color:#785237; }
+.cp-status { font-weight:700; font-size:13px; border-left:2px solid #8a6743; padding:.4rem .55rem; background:#fff9f0; border-radius:0 6px 6px 0; }
+.cp-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:8px 0; }
+.cp-metrics>span { display:grid; align-content:start; background:#fff9f3; border:1px solid #d7ccbc; padding:6px; border-radius:8px; overflow-wrap:anywhere; }
+.cp-metrics small{font-size:10px;color:#62554a;}
+.cp-metrics b { font-size:14px; color:#493421; line-height:1.2; }
+.cp-tiers { display:grid; gap:6px; }
+.cinema-planner .cp-tier { display:grid; gap:4px; padding:11px; text-align:left; color:#3e3125; background:#fcf9f4; border:1px solid #ccbba6; border-radius:9px; white-space:normal; line-height:1.25; width:100%; overflow-wrap:anywhere; }
+.cinema-planner button.cp-tier:hover,.cinema-planner button.cp-tier:focus-visible { background:#eee2d0; border-color:#916b49; }
+.cp-tier b { font-size:14px; }
+.cp-tier strong { font-size:16px; font-weight:650; color:#694628; }
+.cp-tier small { font-size:11px; color:#4e463e; }
+.cp-selects { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.cp-selects label { display:grid; gap:4px; font-size:11px; }
+.cp-selects select { width:100%; min-width:0; min-height:38px; }
+.cp-actions { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:8px; }
+.cp-actions button { min-height:40px; white-space:normal; line-height:1.15; padding:6px; font-size:11px; }
+.cp-note,.cp-pass,.cp-alert,.cp-issues,.cp-sources { font-size:11px; margin:.6rem 0; color:#4d4136; line-height:1.45; }
+.cp-pass,.cp-alert { padding:7px; border-radius:7px; color:#285640; background:#e9f2e8; }
+.cp-alert { color:#713c17;background:#f8e6d3; }
+.cp-issues { padding-left:1.2rem; }
+.cp-sources summary { cursor:pointer; font-weight:650; }
+.cp-sources a { color:#80502d; text-decoration:underline; }
+.cinema-planner .cp-text-button { margin-top:6px; border:0; background:transparent; color:#80502d; text-decoration:underline; width:100%; font-size:11px; white-space:normal; }
+@media (max-width:380px){.cp-metrics small{font-size:9px}.cp-metrics b{font-size:12px}.cinema-planner{padding:9px}.cp-actions{grid-template-columns:1fr;}}
